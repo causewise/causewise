@@ -50,11 +50,11 @@ repository](https://github.com/facebookincubator/GeoLift/) using the
 install.packages("remotes", repos='http://cran.us.r-project.org')
 ## Install augsynth & GeoLift from GitHub
 remotes::install_github("ebenmichael/augsynth")
-remotes::install_github("facebookincubator/GeoLift")
+remotes::install_github("causewise/causewise")
 ```
 
 ``` r
-library(GeoLift)
+library(causewise)
 library(gridExtra)
 library(ggplot2)
 ```

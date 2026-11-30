@@ -1,57 +1,38 @@
-Copyright (c) Meta Platforms, Inc. and its affiliates.
+# Contributing to causewise
 
-This source code is licensed under the MIT license found in the
-LICENSE file in the root directory of this source tree.
+Thank you for helping improve causewise. We want contributing to be easy and
+transparent.
 
-# Contributing to GeoLift
+## What causewise is for
 
-We want to make contributing to this project as easy and transparent as
-possible.
+causewise is an end-to-end solution to design geo-experiments and measure the
+incremental effect (lift) of marketing campaigns. It continues the GeoLift
+package, so changes should keep existing GeoLift code working unless a breaking
+change is clearly justified and documented in the CHANGELOG.
 
-## Our Development Process
+## Pull requests
 
-GeoLift was built as an end-to-end solution to measure Lift at a geo-level using
-Synthetic Control Methods (SCMs). Through GeoLift it is possible to design and set-up new
-geo-experiments through the Power Calculator/Market Selection pieces as well
-as to measure the incremental effect (Lift) that a treatment had on a set of test geos.
-We are offering this solution as an easy-to-use and transparent way to understand the 
-true value of a marketing campaign, measure omni-channel incrementality, contrast 
-cross-channel efficiencies, and optimize marketing strategies.
-
-## Pull Requests
-
-We actively welcome your pull requests.
-
-1. Fork the repo and create your branch from `main`.
-2. If you've added code that should be tested, add tests.
-3. If you've changed APIs, update the documentation.
-4. Ensure the test suite passes.
-5. Make sure your code lints.
-6. If you haven't already, complete the Contributor License Agreement ("CLA").
-
-## Contributor License Agreement ("CLA")
-
-In order to accept your pull request, we need you to submit a CLA. You only need
-to do this once to work on any of Facebook's open source projects.
-
-Complete your CLA here: <https://code.facebook.com/cla>
+1. Fork the repository and create your branch from `main`.
+2. Add tests for any code you add or change.
+3. Update the documentation if you change a function's behavior or arguments.
+4. Make sure `R CMD check` passes.
+5. Describe the problem and your solution in the pull request.
 
 ## Issues
 
-We use GitHub issues to track public bugs. Please ensure your description is
-clear and has sufficient instructions to be able to reproduce the issue.
+We use GitHub issues to track bugs and feature requests. Please include a
+minimal, reproducible example and the output of `sessionInfo()`.
 
-Facebook has a [bounty program](https://www.facebook.com/whitehat/) for the safe
-disclosure of security bugs. In those cases, please go through the process
-outlined on that page and do not file a public issue.
+To report a security problem, email the maintainer (see DESCRIPTION) instead of
+opening a public issue.
 
-## Coding Style
+## Coding style
 
-- Tabs for indentation
-- 80 character line length
+- Two spaces for indentation.
+- 80-character line length where practical.
 
 ## License
 
-By contributing to GeoLift, you agree that your contributions
-will be licensed under the LICENSE file in the root directory of this source
-tree.
+By contributing to causewise, you agree that your contributions will be
+licensed under the MIT license in the LICENSE.md file in the root directory of
+this repository.

@@ -33,7 +33,7 @@ After downloading GeoLift v2.5 (or greater), the first step is to load the packa
 
 ``` r
 # Load libraries
-library(GeoLift)
+library(causewise)
 library(dplyr)
 ```
 

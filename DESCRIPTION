@@ -1,6 +1,6 @@
-Package: GeoLift
-Title: Synthetic Control Method to Calculate Lift at a Geo Level
-Version: 2.7.5
+Package: causewise
+Title: Geo-Experimentation and Incrementality Measurement
+Version: 3.0.0
 Authors@R: c(
     person(given = "Arturo",
            family = "Esquerra",
@@ -21,19 +21,20 @@ Authors@R: c(
     person(given = "Jussan",
            family = "Nascimento",
            role = c("ctb"),
-           email = "jussan@meta.com"))
-Description: GeoLift is an end-to-end solution to measure lift at
-    a geographical level. It is a flexible and robust implementation
-    of Augmented Generalized Synthetic Controls. The package
-    provides tools to perform power calculations to plan future
-    studies, market selection,  as well as inference to calculate
-    the lift of a study. GeoLift allows for flexible geo-grain
-    definitions but is recommended for geographic aggregation levels
-    of cities or higher for daily or weekly data.
-    To run a GeoLift experiment at least 25 pre-treatment
-    periods and over 20 geo-units are recommended.
-License:
-    GPL (>= 2)
+           email = "jussan@meta.com"),
+    person(given = "Meta Platforms, Inc. and its affiliates",
+           role = c("cph"),
+           comment = "Copyright holder of the original GeoLift code"))
+Description: End-to-end geo-experimentation: market selection, power
+    analysis, and inference to measure the incremental effect (lift) of
+    marketing campaigns at a geographic level. Builds on Augmented
+    Synthetic Control Methods and continues the GeoLift package, created by
+    the same author. Recommended for geographic aggregation levels of cities
+    or higher with daily or weekly data; at least 25 pre-treatment periods
+    and over 20 geo-units are recommended.
+License: MIT + file LICENSE
+URL: https://github.com/causewise/causewise
+BugReports: https://github.com/causewise/causewise/issues
 Depends:
     R (>= 4.0.0)
 Imports:
@@ -55,6 +56,8 @@ Imports:
     stringr,
     tibble,
     tidyr
+Remotes:
+    ebenmichael/augsynth
 Encoding: UTF-8
 LazyData: true
 Suggests:

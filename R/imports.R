@@ -2,25 +2,23 @@
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
 
-#' GeoLift
+#' causewise: Geo-Experimentation and Incrementality Measurement
 #'
-#' @description GeoLift is an end-to-end geo-experimental methodology based on
-#' Synthetic Control Methods used to measure the true incremental effect (Lift)
-#' of an ad campaign.
-#' @docType package
-#' @name GeoLift
+#' @description causewise is an end-to-end geo-experimentation package to
+#' design tests (market selection and power analysis) and measure the true
+#' incremental effect (lift) of marketing campaigns. It continues the GeoLift
+#' package, created by the same author, and keeps its function names so that
+#' existing GeoLift code runs after replacing `library(GeoLift)` with
+#' `library(causewise)`. causewise is not affiliated with or endorsed by Meta.
+#' @keywords internal
+#' @name causewise-package
+#' @aliases causewise
 #' @import augsynth
 #' @importFrom directlabels geom_dl dl.combine
 #' @importFrom doParallel registerDoParallel
-#' @importFrom dplyr add_row arrange bind_rows coalesce dense_rank desc distinct
-#' filter group_by inner_join left_join mutate rename rename_with row_number
-#' sample_n select slice slice_max slice_min summarise summarize tibble "%>%"
+#' @importFrom dplyr add_row arrange bind_rows coalesce dense_rank desc distinct filter group_by inner_join left_join mutate rename rename_with row_number sample_n select slice slice_max slice_min summarise summarize tibble "%>%"
 #' @importFrom foreach foreach
-#' @importFrom ggplot2 aes coord_cartesian element_blank element_text geom_hline
-#' geom_line geom_ribbon geom_segment geom_smooth geom_vline ggplot ggtitle guides
-#' guide_legend labs scale_color_manual scale_colour_manual scale_fill_manual
-#' scale_x_continuous scale_y_continuous sec_axis theme theme_minimal
-#' xlab xlim ylab ylim
+#' @importFrom ggplot2 aes coord_cartesian element_blank element_text geom_hline geom_line geom_ribbon geom_segment geom_smooth geom_vline ggplot ggtitle guides guide_legend labs scale_color_manual scale_colour_manual scale_fill_manual scale_x_continuous scale_y_continuous sec_axis theme theme_minimal xlab xlim ylab ylim
 #' @importFrom gridExtra grid.arrange
 #' @import gsynth
 #' @importFrom knitr kable opts_chunk
@@ -55,6 +53,7 @@ utils::globalVariables(
     "cell",
     "conf_level",
     "conf.level",
+    "D",
     "date_unix",
     "detected_lift",
     "DID",
@@ -110,7 +109,12 @@ utils::globalVariables(
     "treatment_location",
     "treatment_start",
     "true_lift",
+    "tx",
     "Type",
+    "Yhat",
+    "Yobs",
+    "raw_average",
+    "rstat",
     "Units",
     "upper",
     "upper_bound",

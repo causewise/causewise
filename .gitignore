@@ -31,5 +31,5 @@ vignettes/*.html
 inst/doc
 Meta
 .DS_Store
-GeoLift.Rproj
+causewise.Rproj
 website/website/

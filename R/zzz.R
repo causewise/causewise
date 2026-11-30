@@ -1,6 +1,14 @@
-# Copyright (c) Meta Platforms, Inc. and its affiliates.
+# Copyright (c) 2026 causewise authors.
 # This source code is licensed under the MIT license found in the
 # LICENSE file in the root directory of this source tree.
+
+.onAttach <- function(libname, pkgname) {
+  packageStartupMessage(
+    "causewise ", utils::packageVersion(pkgname),
+    ": the continuation of GeoLift by its original author. ",
+    "Not affiliated with or endorsed by Meta."
+  )
+}
 
 .onLoad <- function(libname, pkgname) {
   # Patch augsynth::treated_table to handle multiple treated units.
@@ -39,10 +47,11 @@
   tryCatch(
     utils::assignInNamespace("treated_table", patched_treated_table, ns = "augsynth"),
     error = function(e) {
-      packageStartupMessage(
-        "GeoLift: could not patch augsynth::treated_table. ",
+      warning(
+        "causewise: could not patch augsynth::treated_table. ",
         "GeoLift() with multiple treatment locations may fail with tibble >= 3.0. ",
-        "Consider updating augsynth."
+        "Consider updating augsynth.",
+        call. = FALSE
       )
     }
   )

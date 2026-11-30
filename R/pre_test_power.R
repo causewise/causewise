@@ -807,7 +807,7 @@ GeoLiftPowerFinder <- function(data,
           data_lifted$Y[data_lifted$location %in% locs_aux &
             data_lifted$time >= max_time - tp + 1] * (1 + BestResults$EffectSize[i])
 
-        bestmodels[[i]] <- suppressMessages(GeoLift::GeoLift(
+        bestmodels[[i]] <- suppressMessages(GeoLift(
           Y_id = "Y",
           time_id = "time",
           location_id = "location",
