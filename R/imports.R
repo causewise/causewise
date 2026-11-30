@@ -102,6 +102,7 @@ utils::globalVariables(
     "summ",
     "sum_y",
     "t_obs",
+    "task_seed",
     "temp_Markets",
     "test",
     "test_locs",
