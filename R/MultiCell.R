@@ -48,7 +48,7 @@
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -76,7 +76,7 @@
 #' Set to "sequential" by default.
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -87,7 +87,7 @@
 #' @param ns Number of resamples for "iid" permutations if `conformal_type = "iid`. Set to 1000 by default.
 #'
 #' @return A 'MultiCellMarketSelection' object of four objects:
-#' \itemize{
+#' \describe{
 #'          \item{"TopChoices":}{ Data frame with the top choices by cell.}
 #'          \item{"Models":}{ The complete list of all Market Selections for each cell. }
 #'          \item{"data":}{ The input data.}
@@ -333,7 +333,7 @@ print.MultiCellMarketSelection <- function(x, ...) {
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test. If set to NULL (default), the `side_of_test`
 #' will be populated by the value specified in `MultiCellMarketSelection`.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -344,7 +344,7 @@ print.MultiCellMarketSelection <- function(x, ...) {
 #' @param ns Number of resamples for "iid" permutations if `conformal_type = "iid`. Set to 1000 by default.
 #'
 #' @return A 'MultiCellPower' object with three objects:
-#' \itemize{
+#' \describe{
 #'          \item{"PowerCurves":}{ List containing the Power Curves for each cell.}
 #'          \item{"data":}{ The input data.}
 #'          \item{"test_details":}{ The test details.}
@@ -491,7 +491,7 @@ print.MultiCellPower <- function(x, ...) {
 #' across all cells. If not specified (default), the algorithm will use the
 #' largest lift needed to obtain a well-powered test across all cells.
 #' @param geolift_type String that specifies the type of GeoLift test to be performed:
-#' \itemize{
+#' \describe{
 #'          \item{"standard":}{ Standard GeoLift test where ads are shown to test regions. Defualt.}
 #'          \item{"inverse":}{ Inverse or Negative GeoLift test where the test group is holded-out
 #'          from the treatment.}
@@ -501,12 +501,12 @@ print.MultiCellPower <- function(x, ...) {
 #' @param alpha Significance Level. By default 0.1.
 #' @param method A string indicating the method used to calculate the
 #' aggregate ATT Confidence Intervals.
-#' \itemize{
+#' \describe{
 #'          \item{"conformal":}{ Conformal Inference. Defualt.}
 #'          \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 #'          }
 #' @param stat_test A string indicating the test statistic.
-#' \itemize{
+#' \describe{
 #'          \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 #'          \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 #'          Recommended for Negative Lift tests.}
@@ -515,7 +515,7 @@ print.MultiCellPower <- function(x, ...) {
 #' }
 #'
 #' @return A list with two objects:
-#' \itemize{
+#' \describe{
 #'          \item{"results":}{ Data frame with all pairwise comparisons and required
 #'          iROAS needed to declare a winner for the multi-cell test.}
 #'          \item{"simulations":}{ The complete data frame of all simulations for all
@@ -745,7 +745,7 @@ print.MultiCellWinner <- function(x, ...) {
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -760,14 +760,14 @@ print.MultiCellWinner <- function(x, ...) {
 #' Set to FALSE by default.
 #' @param method A string indicating the method used to calculate the
 #' aggregate ATT Confidence Intervals.
-#' \itemize{
+#' \describe{
 #'          \item{"conformal":}{ Conformal Inference. Defualt.}
 #'          \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 #' }
 #' @param grid_size Number of grid points to use when inverting the hypothesis
 #' test for Conformal Inference. Set to 250 by default.
 #' @param stat_test A string indicating the test statistic.
-#' \itemize{
+#' \describe{
 #'          \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 #'          \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 #'          Recommended for Negative Lift tests.}
@@ -781,7 +781,7 @@ print.MultiCellWinner <- function(x, ...) {
 #' If set to TRUE (default), both pairwise and total statistical significance tests will be
 #' performed.
 #' @param geolift_type String that specifies the type of GeoLift test to be performed:
-#' \itemize{
+#' \describe{
 #'          \item{"standard":}{ Standard GeoLift test where ads are shown to test regions. Defualt.}
 #'          \item{"inverse":}{ Inverse or Negative GeoLift test where the test group is holded-out
 #'          from the treatment.}
@@ -789,7 +789,7 @@ print.MultiCellWinner <- function(x, ...) {
 #'
 #' @return
 #' `GeoLiftMultiCell` object that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"results":}{ List of `GeoLift` objects (one per cell).}
 #'          \item{"pairwise":}{ Table of pairwise comparisons and pairwise winner declarations.)}
 #'          \item{"Winner":}{ List of winner locations for the total comparison (if any).}

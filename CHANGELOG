@@ -16,7 +16,14 @@ Changes:
 * Added .groups to dplyr::summarize() calls and replaced mutate(col = NULL).
 * License metadata now matches the MIT license file (DESCRIPTION previously
   said GPL).
-* augsynth is now installed automatically through the Remotes field.
+* augsynth's augmented synthetic control code (single treatment time) is now
+  part of causewise (R/augsynth-*.R, MIT license, credited in DESCRIPTION and
+  inst/COPYRIGHTS). causewise no longer depends on the GitHub-only augsynth
+  package, no longer patches it at load time, and can coexist with it in the
+  same session. Results match augsynth commit 7e70072 exactly; they differ from
+  older augsynth builds only at the 1e-6 level because of augsynth's own solver
+  update, which also fixes `model = "GSYN"` with gsynth >= 1.3.
+* R CMD check now passes with no errors, warnings, or notes.
 
 GeoLift v2.7.5 (Release date: 2026-01-09)
 =========================================

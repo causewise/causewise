@@ -67,7 +67,7 @@ distributed or "block" for moving block permutations. Set to "iid" by default.}
 }
 \value{
 List that contains:
-\itemize{
+\describe{
 \item{"location":}{ Test locations.}
 \item{"pvalue":}{ P Value.}
 \item{"tp":}{ Time period index.}

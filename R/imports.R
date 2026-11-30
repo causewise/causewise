@@ -13,7 +13,8 @@
 #' @keywords internal
 #' @name causewise-package
 #' @aliases causewise
-#' @import augsynth
+#' @import dplyr
+#' @import tidyr
 #' @importFrom directlabels geom_dl dl.combine
 #' @importFrom doParallel registerDoParallel
 #' @importFrom dplyr add_row arrange bind_rows coalesce dense_rank desc distinct filter group_by inner_join left_join mutate rename rename_with row_number sample_n select slice slice_max slice_min summarise summarize tibble "%>%"
@@ -28,12 +29,15 @@
 #' @importFrom progress progress_bar
 #' @importFrom rlang := sym
 #' @importFrom scales percent_format pretty_breaks
-#' @importFrom stats as.formula cor power predict quantile sd
+#' @importFrom stats as.formula cor delete.response formula lm model.frame model.matrix na.omit power predict qnorm quantile rgamma rmultinom rnorm sd terms update
+#' @importFrom graphics plot
+#' @importFrom purrr reduce
 #' @importFrom stringr fixed str_count str_replace_all str_split
 #' @importFrom tibble rownames_to_column
 #' @importFrom tidyr pivot_longer pivot_wider
 #' @importFrom utils assignInNamespace combn flush.console head setTxtProgressBar txtProgressBar
 "_PACKAGE"
+
 
 # Suppress 'no visible binding for global variable' warnings
 utils::globalVariables(
@@ -121,6 +125,14 @@ utils::globalVariables(
     "var1",
     "var2",
     "Winner",
+    "Std.Error",
+    "Tx",
+    "ever_Tx",
+    "impact",
+    "obs",
+    "trt",
+    "unit",
+    "weight",
     "Y"
   )
 )

@@ -37,7 +37,7 @@ Each row symbolizes a combination, each column one element of the combination.}
 
 \item{side_of_test}{A string indicating whether confidence will be determined
 using a one sided or a two sided test.
-\itemize{
+\describe{
 \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -74,7 +74,7 @@ effects in the model. Set to TRUE by default.}
 \item{model}{A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
 fit and reduce L2 imbalance metrics.
-\itemize{
+\describe{
 \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -85,7 +85,7 @@ time-stamps. }
 }
 \value{
 DataFrame that contains:
-\itemize{
+\describe{
 \item{"location":}{ Test locations.}
 \item{"pvalue":}{ P Value.}
 \item{"tp":}{ Time period index.}

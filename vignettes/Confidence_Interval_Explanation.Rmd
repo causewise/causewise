@@ -178,7 +178,6 @@ The Conformal Inference method proposed by the authors and used by GeoLift mainl
 We demonstrate below how to implement the method and show that the output is aligned with what GeoLift does for the first day of the Post-Treatment Period (i.e. day 91):
   
 ```{r Conformal Inference p-value}
-library(augsynth)
 day_of_interest <- 91
 h0 <- 0
 cost_funct = function(residuals) return (abs(residuals))
@@ -197,7 +196,7 @@ new_geo_data$D <- as.integer(is_treated_unit)
 
 
 # 3) Train a new Augmented Synthetic Control Model (though it could be any Synthetic Control, Difference-in-Differences, or Factor/Matrix Completion model) based on the new data. I.E. on a data
-synthetic_control_model <- augsynth::augsynth(
+synthetic_control_model <- causewise:::augsynth(
     form = as.formula("Y ~ D"),
     unit = location,
     time = time,
@@ -243,7 +242,7 @@ get_p_value = function(h0){
   new_geo_data$Y[(new_geo_data$time == day_of_interest) & (GeoTestData_Test$location %in% treated_locations)] <- new_geo_data$Y[(new_geo_data$time == day_of_interest) & (GeoTestData_Test$location %in% treated_locations)] - h0
   
   synthetic_control_model <- suppressMessages(
-      augsynth::augsynth(
+      causewise:::augsynth(
       form = as.formula("Y ~ D"),
       unit = location,
       time = time,
@@ -318,7 +317,7 @@ train_augmented_synthetic_control = function(geo_data, treatment_start_date){
   
   # 2) We train another Augmented Synthetic Control Model 
   model <- suppressMessages(
-    augsynth::augsynth(
+    causewise:::augsynth(
       form = as.formula("Y ~ D"),
       unit = location,
       time = time,

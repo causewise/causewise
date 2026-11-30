@@ -162,14 +162,14 @@ stochastic_market_selector <- function(treatment_size,
 #'
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
 #'          If the effect being applied is positive, then defaults to sum(x). H0: ES <= 0; HA: ES > 0.}
 #'          }
 #' @param alternative_hypothesis A string indicating what is the alternative hypothesis being tested. Defaults to NULL.
-#' \itemize{
+#' \describe{
 #'          \item{"negative":}{ H0: ES >= 0; HA: ES < 0.}
 #'          \item{"positive":}{ H0: ES <= 0; HA: ES > 0.}
 #' }
@@ -237,7 +237,7 @@ type_of_test <- function(side_of_test = "two_sided", alternative_hypothesis = NU
 #'
 #' @return
 #' List that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"location":}{ Test locations.}
 #'          \item{"pvalue":}{ P Value.}
 #'          \item{"tp":}{ Time period index.}
@@ -283,7 +283,7 @@ pvalueCalc <- function(data,
   data_aux$Y_inc[data_aux$D == 1] <- data_aux$Y_inc[data_aux$D == 1] * (1 + es)
 
   if (length(X) == 0) {
-    ascm_obj <- augsynth::augsynth(Y_inc ~ D,
+    ascm_obj <- augsynth(Y_inc ~ D,
       unit = location,
       time = time,
       data = data_aux,
@@ -301,7 +301,7 @@ pvalueCalc <- function(data,
       )
     ))
 
-    ascm_obj <- augsynth::augsynth(fmla,
+    ascm_obj <- augsynth(fmla,
       unit = location,
       time = time,
       data = data_aux,
@@ -324,7 +324,7 @@ pvalueCalc <- function(data,
     new_wide_data <- wide_data
     new_wide_data$X <- cbind(wide_data$X, wide_data$y)
     new_wide_data$y <- matrix(1, nrow = nrow(wide_data$X), ncol = 1)
-    pVal <- augsynth:::compute_permute_pval(
+    pVal <- compute_permute_pval(
       wide_data = new_wide_data,
       ascm = ascm_obj,
       h0 = 0,
@@ -379,7 +379,7 @@ pvalueCalc <- function(data,
 #' @param effect_sizes A vector of effect sizes to simulate.
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -406,7 +406,7 @@ pvalueCalc <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -417,7 +417,7 @@ pvalueCalc <- function(data,
 #'
 #' @return
 #' DataFrame that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"location":}{ Test locations.}
 #'          \item{"pvalue":}{ P Value.}
 #'          \item{"tp":}{ Time period index.}
@@ -582,7 +582,7 @@ run_simulations <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -611,7 +611,7 @@ run_simulations <- function(data,
 #' Set to "sequential" by default.
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -896,7 +896,7 @@ GeoLiftPowerFinder <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -1140,7 +1140,7 @@ GeoLiftPower.search <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -1384,7 +1384,7 @@ NumberLocations <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -1402,7 +1402,7 @@ NumberLocations <- function(data,
 #' Set to "sequential" by default.
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -1414,7 +1414,7 @@ NumberLocations <- function(data,
 #'
 #' @return
 #' GeoLiftPower object that contains:
-#'      \itemize{
+#'      \describe{
 #'          \item{"location":}{ Test units of the simulation}
 #'          \item{"pvalue":}{ P Value for each simulation}
 #'          \item{"duration":}{ Duration of the simulation}
@@ -1551,7 +1551,7 @@ GeoLiftPower <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -1583,7 +1583,7 @@ GeoLiftPower <- function(data,
 #' Set to "sequential" by default.
 #' @param side_of_test A string indicating whether confidence will be determined
 #' using a one sided or a two sided test.
-#' \itemize{
+#' \describe{
 #'          \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 #'          \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 #'          If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -1594,7 +1594,7 @@ GeoLiftPower <- function(data,
 #' @param ns Number of resamples for "iid" permutations if `conformal_type = "iid`. Set to 1000 by default.
 #'
 #' @return
-#' A list with three Data Frames. \itemize{
+#' A list with three Data Frames. \describe{
 #'          \item{"BestMarkets":}{Data Frame with a ranking of the best markets
 #'          based on power, Scaled L2 Imbalance, Minimum Detectable Effect, and
 #'          proportion of total KPI in the test markets.}
