@@ -42,7 +42,6 @@ BugReports: https://github.com/causewise/causewise/issues
 Depends:
     R (>= 4.0.0)
 Imports:
-    directlabels,
     doParallel,
     dplyr,
     FNN,
@@ -50,14 +49,10 @@ Imports:
     Formula,
     ggplot2,
     gridExtra,
-    gsynth,
-    knitr,
     lifecycle,
-    MarketMatching,
     MASS,
     Matrix,
     osqp (>= 1.0.0),
-    panelView,
     progress,
     purrr,
     rlang,
@@ -69,6 +64,10 @@ Encoding: UTF-8
 LazyData: true
 Suggests:
     CommutingZones,
+    gsynth (>= 1.3.0),
+    knitr,
+    MarketMatching,
+    panelView,
     rmarkdown,
     testthat (>= 3.0.0)
 VignetteBuilder: knitr

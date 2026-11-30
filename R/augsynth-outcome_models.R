@@ -46,6 +46,7 @@ fit_prog_gsynth <- function(X, y, trt, r=0, r.end=5, force=3, CV=1, ...) {
     ## time comes from gathered column names as character (#107); recode to
     ## consecutive integers since the names need not be numeric strings
     long_df$time <- match(long_df$time, unique(long_df$time))
+    check_suggested("gsynth", "model = \"GSYN\"")
     gsyn <- gsynth::gsynth(data = long_df, Y = "obs", D = "trt",
                            index = c("unit", "time"), force = force, CV = CV, r = r)
 
