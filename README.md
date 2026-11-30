@@ -49,9 +49,12 @@ remotes::install_github("causewise/causewise")
 
 ## Documentation
 
-- [Walkthrough](vignettes/GeoLift_Walkthrough.md)
-- [Multi-cell walkthrough](vignettes/GeoLift_MultiCell_Walkthrough.md)
-- [Incorporating Commuting Zones](vignettes/Incorporating_CommutingZones.md)
+Full documentation, including a reference for every function, is at
+**[causewise.dev](https://causewise.dev)**.
+
+- [Walkthrough](https://causewise.dev/articles/GeoLift_Walkthrough.html)
+- [Multi-cell walkthrough](https://github.com/causewise/causewise/blob/main/vignettes/GeoLift_MultiCell_Walkthrough.md)
+- [Incorporating Commuting Zones](https://github.com/causewise/causewise/blob/main/vignettes/Incorporating_CommutingZones.md)
 
 ## Contact
 
