@@ -1,0 +1,68 @@
+url: https://causewise.dev
+
+template:
+  bootstrap: 5
+
+home:
+  title: "causewise: geo-experimentation and incrementality measurement"
+  description: >
+    Design geo-experiments and measure the incremental lift of marketing
+    campaigns. From the creator of GeoLift.
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+reference:
+  - title: Read and explore data
+    contents:
+      - GeoDataRead
+      - GeoPlot
+      - TrimControls
+      - MarketCorrelations
+      - plotCorrels
+  - title: Design a test (market selection and power)
+    contents:
+      - GeoLiftMarketSelection
+      - plot.GeoLiftMarketSelection
+      - GeoLiftPower
+      - plot.GeoLiftPower
+      - GetWeights
+  - title: Analyze a test
+    contents:
+      - GeoLift
+      - plot.GeoLift
+      - cumulative_lift
+      - ConfIntervals
+  - title: Multi-cell tests
+    contents:
+      - starts_with("MultiCell")
+      - GeoLiftMultiCell
+      - GetMultiCellWeights
+      - contains("MultiCell")
+  - title: Datasets
+    contents:
+      - starts_with("GeoLift_")
+  - title: Lower-level and legacy functions
+    contents:
+      - GeoLiftPowerFinder
+      - GeoLiftPower.search
+      - NumberLocations
+      - MarketSelection
+      - stochastic_market_selector
+      - limit_test_markets
+      - run_simulations
+      - pvalueCalc
+      - type_of_test
+      - ASCMExecution
+      - SplitTreatmentEstimation
+      - ReplaceTreatmentSplit
+      - AppendAgg
+      - CorrelationCoefficient
+      - fn_treatment
+      - build_cluster
+      - get_date_from_test_periods
+      - Lift.plot
+      - absolute_value.plot
+      - cumulative_value.plot

@@ -33,7 +33,7 @@ Description: End-to-end geo-experimentation: market selection, power
     or higher with daily or weekly data; at least 25 pre-treatment periods
     and over 20 geo-units are recommended.
 License: MIT + file LICENSE
-URL: https://github.com/causewise/causewise
+URL: https://causewise.dev, https://github.com/causewise/causewise
 BugReports: https://github.com/causewise/causewise/issues
 Depends:
     R (>= 4.0.0)
@@ -62,7 +62,9 @@ Encoding: UTF-8
 LazyData: true
 Suggests:
     CommutingZones,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Roxygen: list(markdown = TRUE)
 Config/roxygen2/version: 8.0.0
+Config/testthat/edition: 3
