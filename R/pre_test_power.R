@@ -362,6 +362,61 @@ pvalueCalc <- function(data,
 }
 
 
+#' Draw one seed per simulation task.
+#'
+#' Seeds come from the session's random number generator, so `set.seed()`
+#' before a power or market selection call makes it reproducible regardless of
+#' whether it runs in parallel or how many workers are used.
+#'
+#' @param n Number of tasks.
+#' @return Integer vector of seeds.
+#' @keywords internal
+draw_task_seeds <- function(n) {
+  sample.int(.Machine$integer.max, n)
+}
+
+#' Evaluate an expression with a fixed seed, then restore the RNG state.
+#'
+#' @param seed Integer seed.
+#' @param expr Expression to evaluate.
+#' @return The value of `expr`.
+#' @keywords internal
+with_task_seed <- function(seed, expr) {
+  old_seed <- if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+    get(".Random.seed", envir = globalenv(), inherits = FALSE)
+  }
+  on.exit({
+    if (is.null(old_seed)) {
+      if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+        rm(".Random.seed", envir = globalenv())
+      }
+    } else {
+      assign(".Random.seed", old_seed, envir = globalenv())
+    }
+  })
+  set.seed(seed)
+  expr
+}
+
+
+#' Validate the prognostic model used in power simulations.
+#'
+#' @param model Name of the prognostic function.
+#' @return `model`, invisibly. Raises an error for unsupported values.
+#' @keywords internal
+check_simulation_model <- function(model) {
+  if (length(model) != 1 || !tolower(model) %in% c("none", "ridge", "gsyn")) {
+    stop(
+      "`model` must be one of \"none\", \"Ridge\" or \"GSYN\" for power and ",
+      "market selection simulations. \"best\" is only available in GeoLift() ",
+      "and GetWeights().",
+      call. = FALSE
+    )
+  }
+  invisible(model)
+}
+
+
 #' Run simulations for treatment markets.
 #'
 #' @description
@@ -445,6 +500,7 @@ run_simulations <- function(data,
                             normalize = FALSE,
                             fixed_effects = TRUE,
                             model = "none") {
+  check_simulation_model(model)
   `%parallel_connector%` <- ifelse(parallel, foreach::`%dopar%`, foreach::`%do%`)
   results <- data.frame(matrix(ncol = 10, nrow = 0))
   colnames(results) <- c(
@@ -488,6 +544,7 @@ run_simulations <- function(data,
     treatment_duration = param_combination$treatment_duration,
     sim = param_combination$lookback_window,
     test = param_combination$treatment_combination_row,
+    task_seed = draw_task_seeds(nrow(param_combination)),
     .combine = ifelse(
       ProgressBar,
       combine_function(nrow(param_combination)),
@@ -496,7 +553,7 @@ run_simulations <- function(data,
     .errorhandling = "stop",
     .verbose = FALSE
   ) %parallel_connector% {
-    suppressMessages(pvalueCalc(
+    with_task_seed(task_seed, suppressMessages(pvalueCalc(
       data = data,
       sim = sim,
       max_time = max(data$time),
@@ -517,7 +574,7 @@ run_simulations <- function(data,
       ),
       conformal_type = conformal_type,
       ns = ns
-    ))
+    )))
   }
 
   if (is.null(dim(simulation_results))) {
@@ -1181,6 +1238,7 @@ NumberLocations <- function(data,
                             ProgressBar = FALSE,
                             parallel = TRUE,
                             parallel_setup = "sequential") {
+  check_simulation_model(model)
   if (parallel == TRUE) {
     cl <- build_cluster(
       parallel_setup = parallel_setup
@@ -1230,10 +1288,11 @@ NumberLocations <- function(data,
       `%dopar%` <- foreach::`%dopar%`
       a <- foreach(
         sim = 1:n_sim,
+        task_seed = draw_task_seeds(n_sim),
         .combine = cbind,
         .errorhandling = "stop"
       ) %dopar% {
-        pvalueCalc(
+        with_task_seed(task_seed, pvalueCalc(
           data = data,
           sim = 1,
           max_time = max_time,
@@ -1247,7 +1306,7 @@ NumberLocations <- function(data,
           fixed_effects = fixed_effects,
           model = model,
           stat_func = stat_func
-        )
+        ))
       }
 
       for (i in 1:ncol(a)) {
@@ -1260,9 +1319,10 @@ NumberLocations <- function(data,
         ))
       }
     } else {
+      task_seeds <- draw_task_seeds(n_sim)
       for (sim in 1:n_sim) {
         aux <- NULL
-        aux <- suppressMessages(pvalueCalc(
+        aux <- with_task_seed(task_seeds[sim], suppressMessages(pvalueCalc(
           data = data,
           sim = 1,
           max_time = max_time,
@@ -1276,7 +1336,7 @@ NumberLocations <- function(data,
           fixed_effects = fixed_effects,
           model = model,
           stat_func = stat_func
-        ))
+        )))
 
         results <- rbind(results, data.frame(
           location = aux[1],
@@ -1753,18 +1813,16 @@ GeoLiftMarketSelection <- function(data,
 
     # Force included markets into the selection
     if (length(include_markets) > 0) {
-      temp_Markets <- NULL
-      for (row in 1:nrow(BestMarkets_aux)) {
-        if (all(include_markets %in% BestMarkets_aux[row, ])) {
-          temp_Markets <- rbind(temp_Markets, BestMarkets_aux[row, ])
-        }
+      has_all <- apply(BestMarkets_aux, 1, function(r) all(include_markets %in% r))
+      BestMarkets_aux <- BestMarkets_aux[has_all, , drop = FALSE]
+      if (nrow(BestMarkets_aux) == 0) {
+        # No correlation-based group contains every included market (common when
+        # they are dissimilar), so build one: the included markets, completed with
+        # the markets most correlated with the first of them.
+        anchor <- BestMarkets[BestMarkets[, 1] == include_markets[1], ]
+        candidate <- unique(c(include_markets, anchor[!is.na(anchor)]))[1:n]
+        BestMarkets_aux <- matrix(sort(candidate), nrow = 1)
       }
-      BestMarkets_aux <- temp_Markets
-    }
-
-    # Skip iteration if no Markets are feasible
-    if (is.null(BestMarkets_aux)) {
-      next
     }
 
     if (nrow(BestMarkets_aux) == 0) {
@@ -1945,13 +2003,14 @@ GeoLiftMarketSelection <- function(data,
   }
 
   # Step 14 - Create ID
-  # Make sure there are viable options
-  if (nrow(resultsM) > 0) {
-    resultsM$ID <- 1:nrow(resultsM)
-  } else {
-    message("\nWarning: No markets meet the criteria you provided. Consider modifying
-          the input parameters")
+  if (nrow(resultsM) == 0) {
+    stop(
+      "No markets meet the criteria you provided. Consider increasing `budget`, ",
+      "widening `holdout`, adding larger values to `effect_size`, or changing ",
+      "`N` and `treatment_periods`."
+    )
   }
+  resultsM$ID <- 1:nrow(resultsM)
 
   # Re-order columns
   resultsM <- resultsM[, c(13, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 11)]

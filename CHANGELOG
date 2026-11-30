@@ -24,6 +24,25 @@ Changes:
   older augsynth builds only at the 1e-6 level because of augsynth's own solver
   update, which also fixes `model = "GSYN"` with gsynth >= 1.3.
 * R CMD check now passes with no errors, warnings, or notes.
+* Fixed plot() of GeoLiftMarketSelection failing with "Two versions of
+  estimated impacts do not correspond" for 2+ treated locations (legacy #226;
+  fixed by the updated augsynth code).
+* GeoLiftMarketSelection() now works when include_markets has as many markets
+  as N, or when no correlation-based group contains all of them (legacy #206).
+* GeoLiftMarketSelection() stops with one clear message when no markets meet
+  the budget or holdout criteria, instead of a follow-up subsetting error
+  (legacy #191).
+* Fixed plot() with frequency = "weekly" and post_treatment_periods > 0
+  (legacy #225).
+* model = "best" (legacy #231): candidates that fail to fit are now skipped
+  with a warning instead of silently scoring 1; the selection reports each
+  candidate's Scaled L2 Imbalance; GetWeights() now supports "best"; power and
+  market selection functions reject unsupported models with a clear error;
+  documentation corrected. GSYN fits again with gsynth >= 1.3.
+* Power and market selection simulations are now reproducible: set.seed()
+  before the call gives identical results whether it runs in parallel or not
+  and regardless of the number of workers. Because each simulation now has its
+  own seed, simulated p-values differ from earlier versions for the same seed.
 
 GeoLift v2.7.5 (Release date: 2026-01-09)
 =========================================

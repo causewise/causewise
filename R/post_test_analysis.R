@@ -33,7 +33,6 @@
 #'          \item{"GSYN":}{ Augments with a Generalized Synthetic Control Method. Recommended
 #'                          to improve fit for larger panels (more than 40 locations and 100
 #'                          time-stamps. }
-#'          \item{"best:}{ Fits the model with the lowest Scaled L2 Imbalance.}
 #'          }
 #' @param fixed_effects A logic flag indicating whether to include unit fixed
 #' effects in the model. Set to TRUE by default.
@@ -137,7 +136,7 @@ ASCMExecution <- function(
 #'          \item{"GSYN":}{ Augments with a Generalized Synthetic Control Method. Recommended
 #'                          to improve fit for larger panels (more than 40 locations and 100
 #'                          time-stamps. }
-#'          \item{"best:}{ Fits the model with the lowest Scaled L2 Imbalance.}
+#'          \item{"best":}{ Fits "none", "ridge" and (with more than one treatment location) "GSYN", and keeps the one with the lowest Scaled L2 Imbalance. Ties go to the simpler model.}
 #'          }
 #' @param fixed_effects A logic flag indicating whether to include unit fixed
 #' effects in the model. Set to TRUE by default.
@@ -203,46 +202,18 @@ GeoLift <- function(Y_id = "Y",
                     stat_test = "Total",
                     conformal_type = "iid",
                     ns = 1000) {
-  # Optimizing model based on Scaled L2 Score
-  if (model == "best") {
-    ascm_imbalances <- list()
-    for (progfunc in c("none", "ridge", "GSYN")) {
-      if (length(locations) == 1 & progfunc == "GSYN") {
-        ascm_imbalances[[progfunc]] <- list("scaled_l2_imbalance" = 1)
-      } else {
-        ascm <- tryCatch(
-          expr = {
-            ASCMExecution(
-              data = data,
-              treatment_locations = locations,
-              treatment_start_time = treatment_start_time,
-              treatment_end_time = treatment_end_time,
-              Y_id = Y_id,
-              time_id = time_id,
-              location_id = location_id,
-              X = X,
-              model = progfunc,
-              fixed_effects = fixed_effects
-            )$augsynth_model
-          },
-          error = function(e) {
-            list("scaled_l2_imbalance" = 1)
-          }
-        )
-        ascm_imbalances[[eval(progfunc)]] <- round(ascm$scaled_l2_imbalance, 3)
-      }
-    }
-
-    if (ascm_imbalances$none > ascm_imbalances$GSYN & ascm_imbalances$ridge > ascm_imbalances$GSYN) {
-      message("Selected GSYN as best model.")
-      model <- "GSYN"
-    } else if (ascm_imbalances$none > ascm_imbalances$ridge & ascm_imbalances$GSYN > ascm_imbalances$ridge) {
-      message("Selected Ridge as best model.")
-      model <- "ridge"
-    } else {
-      message("Selected model without prognostic function as best model.")
-      model <- "none"
-    }
+  if (tolower(model) == "best") {
+    model <- select_best_model(
+      data = data,
+      locations = locations,
+      treatment_start_time = treatment_start_time,
+      treatment_end_time = treatment_end_time,
+      Y_id = Y_id,
+      time_id = time_id,
+      location_id = location_id,
+      X = X,
+      fixed_effects = fixed_effects
+    )
   }
   augsynth_result_list <- ASCMExecution(
     data = data,
@@ -377,6 +348,82 @@ GeoLift <- function(Y_id = "Y",
   class(res) <- c("GeoLift", class(res))
 
   return(res)
+}
+
+
+#' Choose the prognostic model with the lowest Scaled L2 Imbalance.
+#'
+#' @description
+#' `r lifecycle::badge("experimental")`
+#'
+#' Fits the Augmented Synthetic Control Method with each candidate prognostic
+#' function ("none", "ridge" and, with more than one treatment location,
+#' "GSYN") and returns the one with the lowest Scaled L2 Imbalance, rounded to
+#' three decimals. Ties go to the simpler model, in that order. Candidates
+#' that fail to fit are skipped with a warning.
+#'
+#' Note that "GSYN" augments the outcome model but reports the same Scaled L2
+#' Imbalance as "none" when there are no covariates, so in that case it is
+#' never chosen over "none".
+#'
+#' @inheritParams ASCMExecution
+#' @param locations Vector of treatment locations.
+#'
+#' @return The name of the selected model.
+#' @keywords internal
+select_best_model <- function(data,
+                              locations,
+                              treatment_start_time,
+                              treatment_end_time,
+                              Y_id = "Y",
+                              time_id = "time",
+                              location_id = "location",
+                              X = c(),
+                              fixed_effects = TRUE) {
+  candidates <- c("none", "ridge", "GSYN")
+  if (length(locations) == 1) {
+    candidates <- c("none", "ridge")
+  }
+  imbalance <- stats::setNames(rep(Inf, length(candidates)), candidates)
+  failures <- character()
+  for (candidate in candidates) {
+    fit <- tryCatch(
+      ASCMExecution(
+        data = data,
+        treatment_locations = locations,
+        treatment_start_time = treatment_start_time,
+        treatment_end_time = treatment_end_time,
+        Y_id = Y_id,
+        time_id = time_id,
+        location_id = location_id,
+        X = X,
+        model = candidate,
+        fixed_effects = fixed_effects
+      )$augsynth_model,
+      error = function(e) e
+    )
+    if (inherits(fit, "error")) {
+      failures <- c(failures, paste0(candidate, ": ", conditionMessage(fit)))
+    } else {
+      imbalance[[candidate]] <- round(fit$scaled_l2_imbalance, 3)
+    }
+  }
+  if (length(failures) > 0) {
+    warning(
+      "model = \"best\": these candidate models failed to fit and were skipped:\n",
+      paste(failures, collapse = "\n"),
+      call. = FALSE
+    )
+  }
+  if (!any(is.finite(imbalance))) {
+    stop("model = \"best\": none of the candidate models could be fitted.")
+  }
+  best <- names(imbalance)[which.min(imbalance)]
+  message(
+    "Selected model \"", best, "\" (Scaled L2 Imbalance: ",
+    paste(names(imbalance), format(imbalance), sep = " = ", collapse = ", "), ")."
+  )
+  best
 }
 
 

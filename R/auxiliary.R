@@ -184,7 +184,7 @@ get_date_from_test_periods <- function(GeoLift,
     )
   } else if (tolower(frequency) == "weekly") {
     date_vector <- seq(
-      as.Date(treatment_end_date) - treatment_end_period * 7 + 7,
+      as.Date(treatment_end_date) - (treatment_end_period - post_treatment_periods - 1) * 7,
       as.Date(treatment_end_date) + post_treatment_periods * 7,
       by = "week"
     )
@@ -299,7 +299,7 @@ CorrelationCoefficient <- function(data, locs = c()) {
 #'          \item{"GSYN":}{ Augments with a Generalized Synthetic Control Method. Recommended
 #'                          to improve fit for larger panels (more than 40 locations and 100
 #'                          time-stamps. }
-#'          \item{"best:}{ Fits the model with the lowest Scaled L2 Imbalance.}
+#'          \item{"best":}{ Fits "none", "ridge" and (with more than one treatment location) "GSYN", and keeps the one with the lowest Scaled L2 Imbalance. Ties go to the simpler model.}
 #'          }
 #' @param fixed_effects A logic flag indicating whether to include unit fixed
 #' effects in the model. Set to TRUE by default.
@@ -337,6 +337,17 @@ GetWeights <- function(Y_id = "Y",
   } else {
     treatment_start_time <- pretreatment_end_time + 1
     treatment_end_time <- max(data$time)
+  }
+
+  if (tolower(model) == "best") {
+    model <- select_best_model(
+      data = data,
+      locations = locations,
+      treatment_start_time = treatment_start_time,
+      treatment_end_time = treatment_end_time,
+      X = X,
+      fixed_effects = fixed_effects
+    )
   }
 
   data_aux <- fn_treatment(data,
