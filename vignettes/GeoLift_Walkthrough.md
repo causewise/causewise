@@ -48,8 +48,7 @@ repository](https://github.com/facebookincubator/GeoLift/) using the
 ``` r
 ## Install remotes if noy already installed
 install.packages("remotes", repos='http://cran.us.r-project.org')
-## Install augsynth & GeoLift from GitHub
-remotes::install_github("ebenmichael/augsynth")
+## Install causewise from GitHub
 remotes::install_github("causewise/causewise")
 ```
 

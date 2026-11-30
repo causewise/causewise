@@ -22,6 +22,10 @@ Authors@R: c(
            family = "Nascimento",
            role = c("ctb"),
            email = "jussan@meta.com"),
+    person(given = "Elijahu",
+           family = "Ben-Michael",
+           role = c("ctb", "cph"),
+           comment = "Author of augsynth, whose code is adapted in R/augsynth-*.R"),
     person(given = "Meta Platforms, Inc. and its affiliates",
            role = c("cph"),
            comment = "Copyright holder of the original GeoLift code"))
@@ -38,26 +42,29 @@ BugReports: https://github.com/causewise/causewise/issues
 Depends:
     R (>= 4.0.0)
 Imports:
-    augsynth,
     directlabels,
     doParallel,
     dplyr,
+    FNN,
     foreach,
+    Formula,
     ggplot2,
     gridExtra,
     gsynth,
     knitr,
     lifecycle,
     MarketMatching,
+    MASS,
+    Matrix,
+    osqp (>= 1.0.0),
     panelView,
     progress,
+    purrr,
     rlang,
     scales,
     stringr,
     tibble,
     tidyr
-Remotes:
-    ebenmichael/augsynth
 Encoding: UTF-8
 LazyData: true
 Suggests:

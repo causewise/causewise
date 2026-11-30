@@ -16,6 +16,7 @@ existing GeoLift code runs after replacing \code{library(GeoLift)} with
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://causewise.dev}
   \item \url{https://github.com/causewise/causewise}
   \item Report bugs at \url{https://github.com/causewise/causewise/issues}
 }
@@ -35,6 +36,7 @@ Other contributors:
   \item Kanishka Panchal \email{kpanchal@meta.com} [contributor]
   \item Michael Khalil \email{michaelkhalil@meta.com} [contributor]
   \item Jussan Nascimento \email{jussan@meta.com} [contributor]
+  \item Elijahu Ben-Michael (Author of augsynth, whose code is adapted in R/augsynth-*.R) [contributor, copyright holder]
   \item Meta Platforms, Inc. and its affiliates (Copyright holder of the original GeoLift code) [copyright holder]
 }
 

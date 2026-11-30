@@ -40,7 +40,7 @@ of the time period (starting at 1), and covariates.}
 \item{model}{A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
 fit and reduce L2 imbalance metrics.
-\itemize{
+\describe{
 \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -55,7 +55,7 @@ effects in the model. Set to TRUE by default.}
 }
 \value{
 List object that contains:
-\itemize{
+\describe{
 \item{"augsynth_model":}{ Generalized Augmented Sunthetic Controls results.}
 \item{"data":}{ Properly formatted data to fit GeoLift.}
 \item{"treatment_locations":}{ Treatment locations being used in lower case.}

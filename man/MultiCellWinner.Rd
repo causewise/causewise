@@ -25,7 +25,7 @@ across all cells. If not specified (default), the algorithm will use the
 largest lift needed to obtain a well-powered test across all cells.}
 
 \item{geolift_type}{String that specifies the type of GeoLift test to be performed:
-\itemize{
+\describe{
 \item{"standard":}{ Standard GeoLift test where ads are shown to test regions. Defualt.}
 \item{"inverse":}{ Inverse or Negative GeoLift test where the test group is holded-out
 from the treatment.}
@@ -38,13 +38,13 @@ from the treatment.}
 
 \item{method}{A string indicating the method used to calculate the
 aggregate ATT Confidence Intervals.
-\itemize{
+\describe{
 \item{"conformal":}{ Conformal Inference. Defualt.}
 \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 }}
 
 \item{stat_test}{A string indicating the test statistic.
-\itemize{
+\describe{
 \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 Recommended for Negative Lift tests.}
@@ -58,7 +58,7 @@ Recommended for Positive Lift tests.}
 }
 \value{
 A list with two objects:
-\itemize{
+\describe{
 \item{"results":}{ Data frame with all pairwise comparisons and required
 iROAS needed to declare a winner for the multi-cell test.}
 \item{"simulations":}{ The complete data frame of all simulations for all

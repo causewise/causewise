@@ -37,7 +37,7 @@ of the time period (starting at 1), and covariates.}
 \item{model}{A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
 fit and reduce L2 imbalance metrics.
-\itemize{
+\describe{
 \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 for smaller panels (less than 40 locations and 100 time-stamps.))}

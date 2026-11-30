@@ -71,7 +71,7 @@ of the time period (starting at 1), and covariates.}
 \item{model}{A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
 fit and reduce L2 imbalance metrics.
-\itemize{
+\describe{
 \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -89,7 +89,7 @@ Set to FALSE by default.}
 
 \item{method}{A string indicating the method used to calculate the
 aggregate ATT Confidence Intervals.
-\itemize{
+\describe{
 \item{"conformal":}{ Conformal Inference. Defualt.}
 \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 }}
@@ -98,7 +98,7 @@ aggregate ATT Confidence Intervals.
 test for Conformal Inference. Set to 250 by default.}
 
 \item{stat_test}{A string indicating the test statistic.
-\itemize{
+\describe{
 \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 Recommended for Negative Lift tests.}
@@ -116,7 +116,7 @@ If set to TRUE (default), both pairwise and total statistical significance tests
 performed.}
 
 \item{geolift_type}{String that specifies the type of GeoLift test to be performed:
-\itemize{
+\describe{
 \item{"standard":}{ Standard GeoLift test where ads are shown to test regions. Defualt.}
 \item{"inverse":}{ Inverse or Negative GeoLift test where the test group is holded-out
 from the treatment.}
@@ -154,7 +154,7 @@ default.}
 }
 \value{
 \code{GeoLiftMultiCell} object that contains:
-\itemize{
+\describe{
 \item{"results":}{ List of \code{GeoLift} objects (one per cell).}
 \item{"pairwise":}{ Table of pairwise comparisons and pairwise winner declarations.)}
 \item{"Winner":}{ List of winner locations for the total comparison (if any).}

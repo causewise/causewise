@@ -29,7 +29,7 @@ ConfIntervals(
 
 \item{method}{A string indicating the method used to calculate the
 aggregate ATT Confidence Intervals.
-\itemize{
+\describe{
 \item{"conformal":}{ Conformal Inference.}
 \item{"jackknife+":}{ Jackknife+.}
 }}

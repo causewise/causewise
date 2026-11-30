@@ -26,7 +26,7 @@
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -40,7 +40,7 @@
 #'
 #' @return
 #' List object that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"augsynth_model":}{ Generalized Augmented Sunthetic Controls results.}
 #'          \item{"data":}{ Properly formatted data to fit GeoLift.}
 #'          \item{"treatment_locations":}{ Treatment locations being used in lower case.}
@@ -90,7 +90,7 @@ ASCMExecution <- function(
     ))
   }
 
-  augsynth_model <- suppressMessages(augsynth::augsynth(
+  augsynth_model <- suppressMessages(augsynth(
     form = formula,
     unit = location,
     time = time,
@@ -130,7 +130,7 @@ ASCMExecution <- function(
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -145,14 +145,14 @@ ASCMExecution <- function(
 #' Set to FALSE by default.
 #' @param method A string indicating the method used to calculate the
 #' aggregate ATT Confidence Intervals.
-#' \itemize{
+#' \describe{
 #'          \item{"conformal":}{ Conformal Inference. Defualt.}
 #'          \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 #' }
 #' @param grid_size Number of grid points to use when inverting the hypothesis
 #' test for Conformal Inference. Set to 250 by default.
 #' @param stat_test A string indicating the test statistic.
-#' \itemize{
+#' \describe{
 #'          \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 #'          \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 #'          Recommended for Negative Lift tests.}
@@ -165,7 +165,7 @@ ASCMExecution <- function(
 #'
 #' @return
 #' GeoLift object that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"results":}{ Generalized Augmented Sunthetic Controls results.}
 #'          \item{"inference":}{ Data frame with inference statistics (ATT, Lift, p-value, and Confidence Interval.)}
 #'          \item{"data":}{ Input data.}
@@ -531,7 +531,7 @@ cumulative_lift <- function(data,
 #'
 #' @return
 #' GeoLift summary object that contains:
-#'      \itemize{
+#'      \describe{
 #'          \item{"ATT":}{ ATT estimate.}
 #'          \item{"PercLift":}{ Lift estimate}
 #'          \item{"pvalue":}{ Experiment p-value.}
@@ -666,7 +666,7 @@ print.summary.GeoLift <- function(x, ...) {
 #' @param stat_func Function to compute the test statistic.
 #' @param method A string indicating the method used to calculate the
 #' aggregate ATT Confidence Intervals.
-#' \itemize{
+#' \describe{
 #'          \item{"conformal":}{ Conformal Inference.}
 #'          \item{"jackknife+":}{ Jackknife+.}
 #' }
@@ -724,7 +724,7 @@ ConfIntervals <- function(augsynth,
     pvalues <- sapply(
       grid,
       function(null) {
-        augsynth:::compute_permute_pval(
+        compute_permute_pval(
           wide_data = new_wide_data,
           ascm = augsynth,
           h0 = null,

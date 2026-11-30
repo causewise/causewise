@@ -49,7 +49,7 @@ fn_treatment <- function(df,
 #' `r lifecycle::badge("stable")`
 #'
 #' This function builds the cluster and imports the necessary packages
-#' to run Geolift: augsynth, dplyr and tidyr.
+#' to run causewise: causewise itself, dplyr and tidyr.
 #'
 #' @param parallel_setup A string indicating parallel workers set-up.
 #' Can be "sequential" or "parallel".
@@ -70,7 +70,7 @@ build_cluster <- function(parallel_setup) {
 
   message("Importing functions into cluster.")
   parallel::clusterCall(cl, function() {
-    attachNamespace("augsynth")
+    loadNamespace("causewise")
   })
 
   parallel::clusterCall(cl, function() {
@@ -163,7 +163,7 @@ limit_test_markets <- function(similarity_matrix,
 #'
 #' @return
 #' List that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"date_vector":}{ Vector of dates, going from first pre test time to end of test.}
 #'          \item{"treatment_start":}{ start date of study.}
 #'          \item{"treatment_end":}{ End date of study.}
@@ -292,7 +292,7 @@ CorrelationCoefficient <- function(data, locs = c()) {
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -358,7 +358,7 @@ GetWeights <- function(Y_id = "Y",
   }
 
   # Single Augsynth
-  augsyn <- augsynth::augsynth(fmla,
+  augsyn <- augsynth(fmla,
     unit = location, time = time,
     data = data_aux,
     t_int = treatment_start_time,

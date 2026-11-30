@@ -72,7 +72,7 @@ of the time period (starting at 1), and covariates.}
 \item{model}{A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
 fit and reduce L2 imbalance metrics.
-\itemize{
+\describe{
 \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -90,7 +90,7 @@ Set to FALSE by default.}
 
 \item{method}{A string indicating the method used to calculate the
 aggregate ATT Confidence Intervals.
-\itemize{
+\describe{
 \item{"conformal":}{ Conformal Inference. Defualt.}
 \item{"jackknife+":}{ Jackknife+ (exclusively for stat_test = "Total").}
 }}
@@ -99,7 +99,7 @@ aggregate ATT Confidence Intervals.
 test for Conformal Inference. Set to 250 by default.}
 
 \item{stat_test}{A string indicating the test statistic.
-\itemize{
+\describe{
 \item{"Total":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.}
 \item{"Negative":}{ One-sided test against positive effects i.e. -sum(x).
 Recommended for Negative Lift tests.}
@@ -140,7 +140,7 @@ weekly or daily. Defaults to daily.}
 }
 \value{
 GeoLift object that contains:
-\itemize{
+\describe{
 \item{"results":}{ Generalized Augmented Sunthetic Controls results.}
 \item{"inference":}{ Data frame with inference statistics (ATT, Lift, p-value, and Confidence Interval.)}
 \item{"data":}{ Input data.}
@@ -160,7 +160,7 @@ GeoLift object that contains:
 }
 
 GeoLift summary object that contains:
-\itemize{
+\describe{
 \item{"ATT":}{ ATT estimate.}
 \item{"PercLift":}{ Lift estimate}
 \item{"pvalue":}{ Experiment p-value.}

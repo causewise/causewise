@@ -256,7 +256,7 @@ GeoDataRead <- function(data,
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -273,7 +273,7 @@ GeoDataRead <- function(data,
 #' effects in the model. Set to TRUE by default.
 #'
 #' @return Dataframe with L2 imbalance ranking and these columns:
-#'          \itemize{
+#'          \describe{
 #'          \item{"treatment_location":}{ Single Treatment location being considered.}
 #'          \item{"l2_imbalance":}{ L2 imbalance for treatment_location estimation.}
 #'          \item{"scaled_l2_imbalance":}{ Scaled L2 imbalance for treatment_location estimation.}
@@ -358,7 +358,7 @@ SplitTreatmentEstimation <- function(
 #' @param model A string indicating the outcome model used to augment the Augmented
 #' Synthetic Control Method. Augmentation through a prognostic function can improve
 #' fit and reduce L2 imbalance metrics.
-#' \itemize{
+#' \describe{
 #'          \item{"None":}{ ASCM is not augmented by a prognostic function. Defualt.}
 #'          \item{"Ridge":}{ Augments with a Ridge regression. Recommended to improve fit
 #'                           for smaller panels (less than 40 locations and 100 time-stamps.))}
@@ -376,7 +376,7 @@ SplitTreatmentEstimation <- function(
 #'
 #' @return
 #' list that contains:
-#'          \itemize{
+#'          \describe{
 #'          \item{"data":}{ Data with replaced values for treatment locations during treatment period.}
 #'          \item{"l2_imbalance_df":}{ Ranking of treatment locations based on L2 imbalance for each iteration.}
 #'        }

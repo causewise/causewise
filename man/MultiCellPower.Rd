@@ -47,7 +47,7 @@ will only execute the most recent test based on the data.}
 \item{side_of_test}{A string indicating whether confidence will be determined
 using a one sided or a two sided test. If set to NULL (default), the \code{side_of_test}
 will be populated by the value specified in \code{MultiCellMarketSelection}.
-\itemize{
+\describe{
 \item{"two_sided":}{ The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.}
 \item{"one_sided":}{ One-sided test against positive or negaative effects i.e.
 If the effect being applied is negative, then defaults to -sum(x). H0: ES >= 0; HA: ES < 0.
@@ -80,7 +80,7 @@ default.}
 }
 \value{
 A 'MultiCellPower' object with three objects:
-\itemize{
+\describe{
 \item{"PowerCurves":}{ List containing the Power Curves for each cell.}
 \item{"data":}{ The input data.}
 \item{"test_details":}{ The test details.}

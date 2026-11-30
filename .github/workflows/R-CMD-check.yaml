@@ -42,10 +42,9 @@ jobs:
           needs: check
 
       # Vignettes run full analyses and are built by the pkgdown workflow instead.
-      # error-on stays at "error" until the augsynth patch (a check WARNING) is removed.
       - uses: r-lib/actions/check-r-package@v2
         with:
           build_args: 'c("--no-manual", "--no-build-vignettes")'
           args: 'c("--no-manual", "--ignore-vignettes")'
-          error-on: '"error"'
+          error-on: '"warning"'
           upload-snapshots: true
