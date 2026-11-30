@@ -295,7 +295,6 @@ Post-Treatment Period (i.e. day 91):
 
 ``` r
 
-library(augsynth)
 day_of_interest <- 91
 h0 <- 0
 cost_funct = function(residuals) return (abs(residuals))
@@ -314,7 +313,7 @@ new_geo_data$D <- as.integer(is_treated_unit)
 
 
 # 3) Train a new Augmented Synthetic Control Model (though it could be any Synthetic Control, Difference-in-Differences, or Factor/Matrix Completion model) based on the new data. I.E. on a data
-synthetic_control_model <- augsynth::augsynth(
+synthetic_control_model <- causewise:::augsynth(
     form = as.formula("Y ~ D"),
     unit = location,
     time = time,
@@ -324,7 +323,6 @@ synthetic_control_model <- augsynth::augsynth(
     scm = TRUE,
     fixedeff = TRUE,
 )
-#> One outcome and one treatment time found. Running single_augsynth.
 
 
 # 4) Collect the residuals (i.e. the error / the ATT) between what the new model predicted.
@@ -365,7 +363,7 @@ get_p_value = function(h0){
   new_geo_data$Y[(new_geo_data$time == day_of_interest) & (GeoTestData_Test$location %in% treated_locations)] <- new_geo_data$Y[(new_geo_data$time == day_of_interest) & (GeoTestData_Test$location %in% treated_locations)] - h0
   
   synthetic_control_model <- suppressMessages(
-      augsynth::augsynth(
+      causewise:::augsynth(
       form = as.formula("Y ~ D"),
       unit = location,
       time = time,
@@ -460,7 +458,7 @@ train_augmented_synthetic_control = function(geo_data, treatment_start_date){
   
   # 2) We train another Augmented Synthetic Control Model 
   model <- suppressMessages(
-    augsynth::augsynth(
+    causewise:::augsynth(
       form = as.formula("Y ~ D"),
       unit = location,
       time = time,

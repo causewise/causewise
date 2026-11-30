@@ -104,11 +104,16 @@ will only execute the most recent test based on the data.</p></dd>
 <dt id="arg-side-of-test">side_of_test<a class="anchor" aria-label="anchor" href="#arg-side-of-test"></a></dt>
 <dd><p>A string indicating whether confidence will be determined
 using a one sided or a two sided test. If set to NULL (default), the <code>side_of_test</code>
-will be populated by the value specified in <code>MultiCellMarketSelection</code>.</p><ul><li><p>"two_sided": The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></li>
-<li><p>"one_sided": One-sided test against positive or negaative effects i.e.
+will be populated by the value specified in <code>MultiCellMarketSelection</code>.</p><dl><dt>"two_sided":</dt>
+<dd><p>The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></dd>
+
+<dt>"one_sided":</dt>
+<dd><p>One-sided test against positive or negaative effects i.e.
 If the effect being applied is negative, then defaults to -sum(x). H0: ES &gt;= 0; HA: ES &lt; 0.
-If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></li>
-</ul></dd>
+If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-conformal-type">conformal_type<a class="anchor" aria-label="anchor" href="#arg-conformal-type"></a></dt>
@@ -153,10 +158,17 @@ default.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A 'MultiCellPower' object with three objects:</p><ul><li><p>"PowerCurves": List containing the Power Curves for each cell.</p></li>
-<li><p>"data": The input data.</p></li>
-<li><p>"test_details": The test details.</p></li>
-</ul><p>MultiCellPower output message</p>
+    <p>A 'MultiCellPower' object with three objects:</p><dl><dt>"PowerCurves":</dt>
+<dd><p>List containing the Power Curves for each cell.</p></dd>
+
+<dt>"data":</dt>
+<dd><p>The input data.</p></dd>
+
+<dt>"test_details":</dt>
+<dd><p>The test details.</p></dd>
+
+
+</dl><p>MultiCellPower output message</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

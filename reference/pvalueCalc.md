@@ -106,16 +106,30 @@ pvalueCalc(
 
 List that contains:
 
-- "location": Test locations.
+- "location"::
 
-- "pvalue": P Value.
+  Test locations.
 
-- "tp": Time period index.
+- "pvalue"::
 
-- "es": Effect Size used for the simulation.
+  P Value.
 
-- "treatment_start_time": Treatment start time for the simulation
+- "tp"::
 
-- "investment": Estimated Investment
+  Time period index.
 
-- "ScaledL2Imbalance": Scaled L2 Imbalance metric
+- "es"::
+
+  Effect Size used for the simulation.
+
+- "treatment_start_time"::
+
+  Treatment start time for the simulation
+
+- "investment"::
+
+  Estimated Investment
+
+- "ScaledL2Imbalance"::
+
+  Scaled L2 Imbalance metric

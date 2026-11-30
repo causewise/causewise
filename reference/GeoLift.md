@@ -98,17 +98,24 @@ plot(
   Synthetic Control Method. Augmentation through a prognostic function
   can improve fit and reduce L2 imbalance metrics.
 
-  - "None": ASCM is not augmented by a prognostic function. Defualt.
+  "None":
 
-  - "Ridge": Augments with a Ridge regression. Recommended to improve
-    fit for smaller panels (less than 40 locations and 100
-    time-stamps.))
+  :   ASCM is not augmented by a prognostic function. Defualt.
 
-  - "GSYN": Augments with a Generalized Synthetic Control Method.
-    Recommended to improve fit for larger panels (more than 40 locations
-    and 100 time-stamps.
+  "Ridge":
 
-  - "best: Fits the model with the lowest Scaled L2 Imbalance.
+  :   Augments with a Ridge regression. Recommended to improve fit for
+      smaller panels (less than 40 locations and 100 time-stamps.))
+
+  "GSYN":
+
+  :   Augments with a Generalized Synthetic Control Method. Recommended
+      to improve fit for larger panels (more than 40 locations and 100
+      time-stamps.
+
+  "best:
+
+  :   Fits the model with the lowest Scaled L2 Imbalance.
 
 - fixed_effects:
 
@@ -125,9 +132,13 @@ plot(
   A string indicating the method used to calculate the aggregate ATT
   Confidence Intervals.
 
-  - "conformal": Conformal Inference. Defualt.
+  "conformal":
 
-  - "jackknife+": Jackknife+ (exclusively for stat_test = "Total").
+  :   Conformal Inference. Defualt.
+
+  "jackknife+":
+
+  :   Jackknife+ (exclusively for stat_test = "Total").
 
 - grid_size:
 
@@ -138,14 +149,20 @@ plot(
 
   A string indicating the test statistic.
 
-  - "Total": The test statistic is the sum of all treatment effects,
-    i.e. sum(abs(x)). Default.
+  "Total":
 
-  - "Negative": One-sided test against positive effects i.e. -sum(x).
-    Recommended for Negative Lift tests.
+  :   The test statistic is the sum of all treatment effects, i.e.
+      sum(abs(x)). Default.
 
-  - "Positive": One-sided test against negative effects i.e. sum(x).
-    Recommended for Positive Lift tests.
+  "Negative":
+
+  :   One-sided test against positive effects i.e. -sum(x). Recommended
+      for Negative Lift tests.
+
+  "Positive":
+
+  :   One-sided test against negative effects i.e. sum(x). Recommended
+      for Positive Lift tests.
 
 - conformal_type:
 
@@ -211,79 +228,153 @@ plot(
 
 GeoLift object that contains:
 
-- "results": Generalized Augmented Sunthetic Controls results.
+- "results"::
 
-- "inference": Data frame with inference statistics (ATT, Lift, p-value,
-  and Confidence Interval.)
+  Generalized Augmented Sunthetic Controls results.
 
-- "data": Input data.
+- "inference"::
 
-- "y_obs": Observed outcome metric.
+  Data frame with inference statistics (ATT, Lift, p-value, and
+  Confidence Interval.)
 
-- "y_hat": Counterfactual outcome metric.
+- "data"::
 
-- "ATT": ATT estimate.
+  Input data.
 
-- "ATT_se": Standrd Error of the ATT estimate.
+- "y_obs"::
 
-- "TreatmentStart": Time id of treatment start.
+  Observed outcome metric.
 
-- "TreatmentEnd": Time id of treatment end.
+- "y_hat"::
 
-- "test_id": List of names of the test locations.
+  Counterfactual outcome metric.
 
-- "incremental": Incremental outcome units (Obersved - Counterfactual).
+- "ATT"::
 
-- "Y_id": Name of the outcome variable.
+  ATT estimate.
 
-- "summary": Model's Summary.
+- "ATT_se"::
 
-- "ConfidenceIntervals": Flag indicating whether CI will be included.
+  Standrd Error of the ATT estimate.
 
-- "lower_bound": Lower confidence interval.
+- "TreatmentStart"::
 
-- "upper_bound": Upper confidence interval.
+  Time id of treatment start.
+
+- "TreatmentEnd"::
+
+  Time id of treatment end.
+
+- "test_id"::
+
+  List of names of the test locations.
+
+- "incremental"::
+
+  Incremental outcome units (Obersved - Counterfactual).
+
+- "Y_id"::
+
+  Name of the outcome variable.
+
+- "summary"::
+
+  Model's Summary.
+
+- "ConfidenceIntervals"::
+
+  Flag indicating whether CI will be included.
+
+- "lower_bound"::
+
+  Lower confidence interval.
+
+- "upper_bound"::
+
+  Upper confidence interval.
 
 GeoLift summary object that contains:
 
-- "ATT": ATT estimate.
+- "ATT"::
 
-- "PercLift": Lift estimate
+  ATT estimate.
 
-- "pvalue": Experiment p-value.
+- "PercLift"::
 
-- "LowerCI": Lower Confidence Interval.
+  Lift estimate
 
-- "UpperCI": Upper Confidence Interval.
+- "pvalue"::
 
-- "GlobalL2Imbalance": Global L2 Imbalance.
+  Experiment p-value.
 
-- "GlobalL2ImbalanceScaled": Scaled Global L2 Imbalance.
+- "LowerCI"::
 
-- "IndL2Imbalance": Individual L2 Imbalance.
+  Lower Confidence Interval.
 
-- "IndL2ImbalanceScaled": Scaled Individual L2 Imbalance.
+- "UpperCI"::
 
-- "ATT": ATT.
+  Upper Confidence Interval.
 
-- "start": Treatment start.
+- "GlobalL2Imbalance"::
 
-- "end": Treatment end.
+  Global L2 Imbalance.
 
-- "type": Single or Multiple test locations.
+- "GlobalL2ImbalanceScaled"::
 
-- "Y_id": Name of the outcome variable.
+  Scaled Global L2 Imbalance.
 
-- "incremental": Incremental outcome units.
+- "IndL2Imbalance"::
 
-- "bias": Estimated corrected bias.
+  Individual L2 Imbalance.
 
-- "weights": Synthetic Control Weights.
+- "IndL2ImbalanceScaled"::
 
-- "CI": Flag indicating whether to include Confidence Intervals.
+  Scaled Individual L2 Imbalance.
 
-- "alpha": Significance level.
+- "ATT"::
 
-- "lower": Lower Bound Confidence Interval.
+  ATT.
 
-- "upper": Upper Bound Confidence Interval.
+- "start"::
+
+  Treatment start.
+
+- "end"::
+
+  Treatment end.
+
+- "type"::
+
+  Single or Multiple test locations.
+
+- "Y_id"::
+
+  Name of the outcome variable.
+
+- "incremental"::
+
+  Incremental outcome units.
+
+- "bias"::
+
+  Estimated corrected bias.
+
+- "weights"::
+
+  Synthetic Control Weights.
+
+- "CI"::
+
+  Flag indicating whether to include Confidence Intervals.
+
+- "alpha"::
+
+  Significance level.
+
+- "lower"::
+
+  Lower Bound Confidence Interval.
+
+- "upper"::
+
+  Upper Bound Confidence Interval.

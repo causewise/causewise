@@ -3,7 +3,7 @@
 **\[stable\]**
 
 This function builds the cluster and imports the necessary packages to
-run Geolift: augsynth, dplyr and tidyr.
+run causewise: causewise itself, dplyr and tidyr.
 
 ## Usage
 

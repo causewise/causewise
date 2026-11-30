@@ -12,6 +12,9 @@
 
 - **Jussan Nascimento**. Contributor.
 
+- **Elijahu Ben-Michael**. Contributor, copyright holder.  
+  Author of augsynth, whose code is adapted in R/augsynth-\*.R
+
 - **Meta Platforms, Inc. and its affiliates**. Copyright holder.  
   Copyright holder of the original GeoLift code
 

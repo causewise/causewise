@@ -38,9 +38,14 @@ get_date_from_test_periods(
 
 List that contains:
 
-- "date_vector": Vector of dates, going from first pre test time to end
-  of test.
+- "date_vector"::
 
-- "treatment_start": start date of study.
+  Vector of dates, going from first pre test time to end of test.
 
-- "treatment_end": End date of study.
+- "treatment_start"::
+
+  start date of study.
+
+- "treatment_end"::
+
+  End date of study.

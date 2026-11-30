@@ -84,10 +84,15 @@ largest lift needed to obtain a well-powered test across all cells.</p></dd>
 
 
 <dt id="arg-geolift-type">geolift_type<a class="anchor" aria-label="anchor" href="#arg-geolift-type"></a></dt>
-<dd><p>String that specifies the type of GeoLift test to be performed:</p><ul><li><p>"standard": Standard GeoLift test where ads are shown to test regions. Defualt.</p></li>
-<li><p>"inverse": Inverse or Negative GeoLift test where the test group is holded-out
-from the treatment.</p></li>
-</ul></dd>
+<dd><p>String that specifies the type of GeoLift test to be performed:</p><dl><dt>"standard":</dt>
+<dd><p>Standard GeoLift test where ads are shown to test regions. Defualt.</p></dd>
+
+<dt>"inverse":</dt>
+<dd><p>Inverse or Negative GeoLift test where the test group is holded-out
+from the treatment.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-roas">ROAS<a class="anchor" aria-label="anchor" href="#arg-roas"></a></dt>
@@ -101,18 +106,30 @@ from the treatment.</p></li>
 
 <dt id="arg-method">method<a class="anchor" aria-label="anchor" href="#arg-method"></a></dt>
 <dd><p>A string indicating the method used to calculate the
-aggregate ATT Confidence Intervals.</p><ul><li><p>"conformal": Conformal Inference. Defualt.</p></li>
-<li><p>"jackknife+": Jackknife+ (exclusively for stat_test = "Total").</p></li>
-</ul></dd>
+aggregate ATT Confidence Intervals.</p><dl><dt>"conformal":</dt>
+<dd><p>Conformal Inference. Defualt.</p></dd>
+
+<dt>"jackknife+":</dt>
+<dd><p>Jackknife+ (exclusively for stat_test = "Total").</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-stat-test">stat_test<a class="anchor" aria-label="anchor" href="#arg-stat-test"></a></dt>
-<dd><p>A string indicating the test statistic.</p><ul><li><p>"Total": The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.</p></li>
-<li><p>"Negative": One-sided test against positive effects i.e. -sum(x).
-Recommended for Negative Lift tests.</p></li>
-<li><p>"Positive": One-sided test against negative effects i.e. sum(x).
-Recommended for Positive Lift tests.</p></li>
-</ul></dd>
+<dd><p>A string indicating the test statistic.</p><dl><dt>"Total":</dt>
+<dd><p>The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Default.</p></dd>
+
+<dt>"Negative":</dt>
+<dd><p>One-sided test against positive effects i.e. -sum(x).
+Recommended for Negative Lift tests.</p></dd>
+
+<dt>"Positive":</dt>
+<dd><p>One-sided test against negative effects i.e. sum(x).
+Recommended for Positive Lift tests.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
@@ -125,11 +142,16 @@ Recommended for Positive Lift tests.</p></li>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with two objects:</p><ul><li><p>"results": Data frame with all pairwise comparisons and required
-iROAS needed to declare a winner for the multi-cell test.</p></li>
-<li><p>"simulations": The complete data frame of all simulations for all
-pairwise comparisons.</p></li>
-</ul></div>
+    <p>A list with two objects:</p><dl><dt>"results":</dt>
+<dd><p>Data frame with all pairwise comparisons and required
+iROAS needed to declare a winner for the multi-cell test.</p></dd>
+
+<dt>"simulations":</dt>
+<dd><p>The complete data frame of all simulations for all
+pairwise comparisons.</p></dd>
+
+
+</dl></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

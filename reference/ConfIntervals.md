@@ -47,9 +47,13 @@ ConfIntervals(
   A string indicating the method used to calculate the aggregate ATT
   Confidence Intervals.
 
-  - "conformal": Conformal Inference.
+  "conformal":
 
-  - "jackknife+": Jackknife+.
+  :   Conformal Inference.
+
+  "jackknife+":
+
+  :   Jackknife+.
 
 - grid_size:
 

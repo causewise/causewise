@@ -48,15 +48,20 @@ SplitTreatmentEstimation(
   Synthetic Control Method. Augmentation through a prognostic function
   can improve fit and reduce L2 imbalance metrics.
 
-  - "None": ASCM is not augmented by a prognostic function. Defualt.
+  "None":
 
-  - "Ridge": Augments with a Ridge regression. Recommended to improve
-    fit for smaller panels (less than 40 locations and 100
-    time-stamps.))
+  :   ASCM is not augmented by a prognostic function. Defualt.
 
-  - "GSYN": Augments with a Generalized Synthetic Control Method.
-    Recommended to improve fit for larger panels (more than 40 locations
-    and 100 time-stamps.
+  "Ridge":
+
+  :   Augments with a Ridge regression. Recommended to improve fit for
+      smaller panels (less than 40 locations and 100 time-stamps.))
+
+  "GSYN":
+
+  :   Augments with a Generalized Synthetic Control Method. Recommended
+      to improve fit for larger panels (more than 40 locations and 100
+      time-stamps.
 
 - verbose:
 
@@ -87,13 +92,22 @@ SplitTreatmentEstimation(
 
 Dataframe with L2 imbalance ranking and these columns:
 
-- "treatment_location": Single Treatment location being considered.
+- "treatment_location"::
 
-- "l2_imbalance": L2 imbalance for treatment_location estimation.
+  Single Treatment location being considered.
 
-- "scaled_l2_imbalance": Scaled L2 imbalance for treatment_location
-  estimation.
+- "l2_imbalance"::
 
-- "treatment_group_size": Size of treatment group for each iteration.
+  L2 imbalance for treatment_location estimation.
 
-- "model": Outcome model being used for Augmented Synthetic Control.
+- "scaled_l2_imbalance"::
+
+  Scaled L2 imbalance for treatment_location estimation.
+
+- "treatment_group_size"::
+
+  Size of treatment group for each iteration.
+
+- "model"::
+
+  Outcome model being used for Augmented Synthetic Control.

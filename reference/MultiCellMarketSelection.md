@@ -145,15 +145,20 @@ plot(
   Synthetic Control Method. Augmentation through a prognostic function
   can improve fit and reduce L2 imbalance metrics.
 
-  - "None": ASCM is not augmented by a prognostic function. Defualt.
+  "None":
 
-  - "Ridge": Augments with a Ridge regression. Recommended to improve
-    fit for smaller panels (less than 40 locations and 100
-    time-stamps.))
+  :   ASCM is not augmented by a prognostic function. Defualt.
 
-  - "GSYN": Augments with a Generalized Synthetic Control Method.
-    Recommended to improve fit for larger panels (more than 40 locations
-    and 100 time-stamps.
+  "Ridge":
+
+  :   Augments with a Ridge regression. Recommended to improve fit for
+      smaller panels (less than 40 locations and 100 time-stamps.))
+
+  "GSYN":
+
+  :   Augments with a Generalized Synthetic Control Method. Recommended
+      to improve fit for larger panels (more than 40 locations and 100
+      time-stamps.
 
 - fixed_effects:
 
@@ -196,13 +201,17 @@ plot(
   A string indicating whether confidence will be determined using a one
   sided or a two sided test.
 
-  - "two_sided": The test statistic is the sum of all treatment effects,
-    i.e. sum(abs(x)). Defualt.
+  "two_sided":
 
-  - "one_sided": One-sided test against positive or negaative effects
-    i.e. If the effect being applied is negative, then defaults to
-    -sum(x). H0: ES \>= 0; HA: ES \< 0. If the effect being applied is
-    positive, then defaults to sum(x). H0: ES \<= 0; HA: ES \> 0.
+  :   The test statistic is the sum of all treatment effects, i.e.
+      sum(abs(x)). Defualt.
+
+  "one_sided":
+
+  :   One-sided test against positive or negaative effects i.e. If the
+      effect being applied is negative, then defaults to -sum(x). H0: ES
+      \>= 0; HA: ES \< 0. If the effect being applied is positive, then
+      defaults to sum(x). H0: ES \<= 0; HA: ES \> 0.
 
 - conformal_type:
 
@@ -268,13 +277,21 @@ plot(
 
 A 'MultiCellMarketSelection' object of four objects:
 
-- "TopChoices": Data frame with the top choices by cell.
+- "TopChoices"::
 
-- "Models": The complete list of all Market Selections for each cell.
+  Data frame with the top choices by cell.
 
-- "data": The input data.
+- "Models"::
 
-- "test_details": The test details.
+  The complete list of all Market Selections for each cell.
+
+- "data"::
+
+  The input data.
+
+- "test_details"::
+
+  The test details.
 
 Data-frame with the locations and the synthetic control weights for each
 cell.

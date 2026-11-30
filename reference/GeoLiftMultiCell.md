@@ -97,17 +97,24 @@ plot(
   Synthetic Control Method. Augmentation through a prognostic function
   can improve fit and reduce L2 imbalance metrics.
 
-  - "None": ASCM is not augmented by a prognostic function. Defualt.
+  "None":
 
-  - "Ridge": Augments with a Ridge regression. Recommended to improve
-    fit for smaller panels (less than 40 locations and 100
-    time-stamps.))
+  :   ASCM is not augmented by a prognostic function. Defualt.
 
-  - "GSYN": Augments with a Generalized Synthetic Control Method.
-    Recommended to improve fit for larger panels (more than 40 locations
-    and 100 time-stamps.
+  "Ridge":
 
-  - "best: Fits the model with the lowest Scaled L2 Imbalance.
+  :   Augments with a Ridge regression. Recommended to improve fit for
+      smaller panels (less than 40 locations and 100 time-stamps.))
+
+  "GSYN":
+
+  :   Augments with a Generalized Synthetic Control Method. Recommended
+      to improve fit for larger panels (more than 40 locations and 100
+      time-stamps.
+
+  "best:
+
+  :   Fits the model with the lowest Scaled L2 Imbalance.
 
 - fixed_effects:
 
@@ -124,9 +131,13 @@ plot(
   A string indicating the method used to calculate the aggregate ATT
   Confidence Intervals.
 
-  - "conformal": Conformal Inference. Defualt.
+  "conformal":
 
-  - "jackknife+": Jackknife+ (exclusively for stat_test = "Total").
+  :   Conformal Inference. Defualt.
+
+  "jackknife+":
+
+  :   Jackknife+ (exclusively for stat_test = "Total").
 
 - grid_size:
 
@@ -137,14 +148,20 @@ plot(
 
   A string indicating the test statistic.
 
-  - "Total": The test statistic is the sum of all treatment effects,
-    i.e. sum(abs(x)). Default.
+  "Total":
 
-  - "Negative": One-sided test against positive effects i.e. -sum(x).
-    Recommended for Negative Lift tests.
+  :   The test statistic is the sum of all treatment effects, i.e.
+      sum(abs(x)). Default.
 
-  - "Positive": One-sided test against negative effects i.e. sum(x).
-    Recommended for Positive Lift tests.
+  "Negative":
+
+  :   One-sided test against positive effects i.e. -sum(x). Recommended
+      for Negative Lift tests.
+
+  "Positive":
+
+  :   One-sided test against negative effects i.e. sum(x). Recommended
+      for Positive Lift tests.
 
 - conformal_type:
 
@@ -167,11 +184,15 @@ plot(
 
   String that specifies the type of GeoLift test to be performed:
 
-  - "standard": Standard GeoLift test where ads are shown to test
-    regions. Defualt.
+  "standard":
 
-  - "inverse": Inverse or Negative GeoLift test where the test group is
-    holded-out from the treatment.
+  :   Standard GeoLift test where ads are shown to test regions.
+      Defualt.
+
+  "inverse":
+
+  :   Inverse or Negative GeoLift test where the test group is
+      holded-out from the treatment.
 
 - x:
 
@@ -230,9 +251,14 @@ plot(
 
 `GeoLiftMultiCell` object that contains:
 
-- "results": List of `GeoLift` objects (one per cell).
+- "results"::
 
-- "pairwise": Table of pairwise comparisons and pairwise winner
-  declarations.)
+  List of `GeoLift` objects (one per cell).
 
-- "Winner": List of winner locations for the total comparison (if any).
+- "pairwise"::
+
+  Table of pairwise comparisons and pairwise winner declarations.)
+
+- "Winner"::
+
+  List of winner locations for the total comparison (if any).

@@ -187,13 +187,20 @@ default is FALSE.</p></dd>
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
 <dd><p>A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
-fit and reduce L2 imbalance metrics.</p><ul><li><p>"None": ASCM is not augmented by a prognostic function. Defualt.</p></li>
-<li><p>"Ridge": Augments with a Ridge regression. Recommended to improve fit
-for smaller panels (less than 40 locations and 100 time-stamps.))</p></li>
-<li><p>"GSYN": Augments with a Generalized Synthetic Control Method. Recommended
+fit and reduce L2 imbalance metrics.</p><dl><dt>"None":</dt>
+<dd><p>ASCM is not augmented by a prognostic function. Defualt.</p></dd>
+
+<dt>"Ridge":</dt>
+<dd><p>Augments with a Ridge regression. Recommended to improve fit
+for smaller panels (less than 40 locations and 100 time-stamps.))</p></dd>
+
+<dt>"GSYN":</dt>
+<dd><p>Augments with a Generalized Synthetic Control Method. Recommended
 to improve fit for larger panels (more than 40 locations and 100
-time-stamps.</p></li>
-</ul></dd>
+time-stamps.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-fixed-effects">fixed_effects<a class="anchor" aria-label="anchor" href="#arg-fixed-effects"></a></dt>
@@ -244,11 +251,16 @@ Set to "sequential" by default.</p></dd>
 
 <dt id="arg-side-of-test">side_of_test<a class="anchor" aria-label="anchor" href="#arg-side-of-test"></a></dt>
 <dd><p>A string indicating whether confidence will be determined
-using a one sided or a two sided test.</p><ul><li><p>"two_sided": The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></li>
-<li><p>"one_sided": One-sided test against positive or negaative effects i.e.
+using a one sided or a two sided test.</p><dl><dt>"two_sided":</dt>
+<dd><p>The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></dd>
+
+<dt>"one_sided":</dt>
+<dd><p>One-sided test against positive or negaative effects i.e.
 If the effect being applied is negative, then defaults to -sum(x). H0: ES &gt;= 0; HA: ES &lt; 0.
-If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></li>
-</ul></dd>
+If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-conformal-type">conformal_type<a class="anchor" aria-label="anchor" href="#arg-conformal-type"></a></dt>
@@ -302,14 +314,21 @@ requested based on <code>breaks_pretty()</code>. Set to 10 by default.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A list with three Data Frames.</p><ul><li><p>"BestMarkets":Data Frame with a ranking of the best markets
+    <p>A list with three Data Frames.</p><dl><dt>"BestMarkets":</dt>
+<dd><p>Data Frame with a ranking of the best markets
 based on power, Scaled L2 Imbalance, Minimum Detectable Effect, and
-proportion of total KPI in the test markets.</p></li>
-<li><p>"PowerCurves":Data Frame with the resulting power curves for
-each recommended market.</p></li>
-<li><p>"parameters;"List of parameters to plot the results.
-Includes the data set, model, fixed-effects, and CPIC parameters.</p></li>
-</ul></div>
+proportion of total KPI in the test markets.</p></dd>
+
+<dt>"PowerCurves":</dt>
+<dd><p>Data Frame with the resulting power curves for
+each recommended market.</p></dd>
+
+<dt>"parameters;"</dt>
+<dd><p>List of parameters to plot the results.
+Includes the data set, model, fixed-effects, and CPIC parameters.</p></dd>
+
+
+</dl></div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>

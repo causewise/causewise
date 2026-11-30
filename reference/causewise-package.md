@@ -13,6 +13,8 @@ affiliated with or endorsed by Meta.
 
 Useful links:
 
+- <https://causewise.dev>
+
 - <https://github.com/causewise/causewise>
 
 - Report bugs at <https://github.com/causewise/causewise/issues>
@@ -34,6 +36,9 @@ Other contributors:
 - Michael Khalil <michaelkhalil@meta.com> \[contributor\]
 
 - Jussan Nascimento <jussan@meta.com> \[contributor\]
+
+- Elijahu Ben-Michael (Author of augsynth, whose code is adapted in
+  R/augsynth-\*.R) \[contributor, copyright holder\]
 
 - Meta Platforms, Inc. and its affiliates (Copyright holder of the
   original GeoLift code) \[copyright holder\]

@@ -52,8 +52,7 @@ treatment location.
 
 ## Installation
 
-causewise requires R 4.0.0 or newer. Install it from GitHub (this also
-installs its `augsynth` dependency):
+causewise requires R 4.0.0 or newer. Install it from GitHub:
 
 ``` r
 

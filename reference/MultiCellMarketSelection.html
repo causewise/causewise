@@ -190,13 +190,20 @@ default is FALSE.</p></dd>
 <dt id="arg-model">model<a class="anchor" aria-label="anchor" href="#arg-model"></a></dt>
 <dd><p>A string indicating the outcome model used to augment the Augmented
 Synthetic Control Method. Augmentation through a prognostic function can improve
-fit and reduce L2 imbalance metrics.</p><ul><li><p>"None": ASCM is not augmented by a prognostic function. Defualt.</p></li>
-<li><p>"Ridge": Augments with a Ridge regression. Recommended to improve fit
-for smaller panels (less than 40 locations and 100 time-stamps.))</p></li>
-<li><p>"GSYN": Augments with a Generalized Synthetic Control Method. Recommended
+fit and reduce L2 imbalance metrics.</p><dl><dt>"None":</dt>
+<dd><p>ASCM is not augmented by a prognostic function. Defualt.</p></dd>
+
+<dt>"Ridge":</dt>
+<dd><p>Augments with a Ridge regression. Recommended to improve fit
+for smaller panels (less than 40 locations and 100 time-stamps.))</p></dd>
+
+<dt>"GSYN":</dt>
+<dd><p>Augments with a Generalized Synthetic Control Method. Recommended
 to improve fit for larger panels (more than 40 locations and 100
-time-stamps.</p></li>
-</ul></dd>
+time-stamps.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-fixed-effects">fixed_effects<a class="anchor" aria-label="anchor" href="#arg-fixed-effects"></a></dt>
@@ -237,11 +244,16 @@ Set to "sequential" by default.</p></dd>
 
 <dt id="arg-side-of-test">side_of_test<a class="anchor" aria-label="anchor" href="#arg-side-of-test"></a></dt>
 <dd><p>A string indicating whether confidence will be determined
-using a one sided or a two sided test.</p><ul><li><p>"two_sided": The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></li>
-<li><p>"one_sided": One-sided test against positive or negaative effects i.e.
+using a one sided or a two sided test.</p><dl><dt>"two_sided":</dt>
+<dd><p>The test statistic is the sum of all treatment effects, i.e. sum(abs(x)). Defualt.</p></dd>
+
+<dt>"one_sided":</dt>
+<dd><p>One-sided test against positive or negaative effects i.e.
 If the effect being applied is negative, then defaults to -sum(x). H0: ES &gt;= 0; HA: ES &lt; 0.
-If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></li>
-</ul></dd>
+If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0; HA: ES &gt; 0.</p></dd>
+
+
+</dl></dd>
 
 
 <dt id="arg-conformal-type">conformal_type<a class="anchor" aria-label="anchor" href="#arg-conformal-type"></a></dt>
@@ -303,11 +315,20 @@ default.</p></dd>
 </dl></div>
     <div class="section level2">
     <h2 id="value">Value<a class="anchor" aria-label="anchor" href="#value"></a></h2>
-    <p>A 'MultiCellMarketSelection' object of four objects:</p><ul><li><p>"TopChoices": Data frame with the top choices by cell.</p></li>
-<li><p>"Models": The complete list of all Market Selections for each cell.</p></li>
-<li><p>"data": The input data.</p></li>
-<li><p>"test_details": The test details.</p></li>
-</ul><p>Data-frame with the locations and the synthetic control weights for each cell.</p>
+    <p>A 'MultiCellMarketSelection' object of four objects:</p><dl><dt>"TopChoices":</dt>
+<dd><p>Data frame with the top choices by cell.</p></dd>
+
+<dt>"Models":</dt>
+<dd><p>The complete list of all Market Selections for each cell.</p></dd>
+
+<dt>"data":</dt>
+<dd><p>The input data.</p></dd>
+
+<dt>"test_details":</dt>
+<dd><p>The test details.</p></dd>
+
+
+</dl><p>Data-frame with the locations and the synthetic control weights for each cell.</p>
     </div>
 
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

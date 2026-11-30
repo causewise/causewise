@@ -64,17 +64,24 @@ ASCMExecution(
   Synthetic Control Method. Augmentation through a prognostic function
   can improve fit and reduce L2 imbalance metrics.
 
-  - "None": ASCM is not augmented by a prognostic function. Defualt.
+  "None":
 
-  - "Ridge": Augments with a Ridge regression. Recommended to improve
-    fit for smaller panels (less than 40 locations and 100
-    time-stamps.))
+  :   ASCM is not augmented by a prognostic function. Defualt.
 
-  - "GSYN": Augments with a Generalized Synthetic Control Method.
-    Recommended to improve fit for larger panels (more than 40 locations
-    and 100 time-stamps.
+  "Ridge":
 
-  - "best: Fits the model with the lowest Scaled L2 Imbalance.
+  :   Augments with a Ridge regression. Recommended to improve fit for
+      smaller panels (less than 40 locations and 100 time-stamps.))
+
+  "GSYN":
+
+  :   Augments with a Generalized Synthetic Control Method. Recommended
+      to improve fit for larger panels (more than 40 locations and 100
+      time-stamps.
+
+  "best:
+
+  :   Fits the model with the lowest Scaled L2 Imbalance.
 
 - fixed_effects:
 
@@ -85,8 +92,14 @@ ASCMExecution(
 
 List object that contains:
 
-- "augsynth_model": Generalized Augmented Sunthetic Controls results.
+- "augsynth_model"::
 
-- "data": Properly formatted data to fit GeoLift.
+  Generalized Augmented Sunthetic Controls results.
 
-- "treatment_locations": Treatment locations being used in lower case.
+- "data"::
+
+  Properly formatted data to fit GeoLift.
+
+- "treatment_locations"::
+
+  Treatment locations being used in lower case.

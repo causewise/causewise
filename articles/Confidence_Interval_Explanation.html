@@ -348,8 +348,7 @@ equal to alpha to obtain the lower/upper bound</li>
 output is aligned with what GeoLift does for the first day of the
 Post-Treatment Period (i.e. day 91):</p>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">augsynth</span><span class="op">)</span></span>
-<span><span class="va">day_of_interest</span> <span class="op">&lt;-</span> <span class="fl">91</span></span>
+<code class="sourceCode R"><span><span class="va">day_of_interest</span> <span class="op">&lt;-</span> <span class="fl">91</span></span>
 <span><span class="va">h0</span> <span class="op">&lt;-</span> <span class="fl">0</span></span>
 <span><span class="va">cost_funct</span> <span class="op">=</span> <span class="kw">function</span><span class="op">(</span><span class="va">residuals</span><span class="op">)</span> <span class="kw"><a href="https://rdrr.io/r/base/function.html" class="external-link">return</a></span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/MathFun.html" class="external-link">abs</a></span><span class="op">(</span><span class="va">residuals</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>
@@ -367,7 +366,7 @@ Post-Treatment Period (i.e. day 91):</p>
 <span></span>
 <span></span>
 <span><span class="co"># 3) Train a new Augmented Synthetic Control Model (though it could be any Synthetic Control, Difference-in-Differences, or Factor/Matrix Completion model) based on the new data. I.E. on a data</span></span>
-<span><span class="va">synthetic_control_model</span> <span class="op">&lt;-</span> <span class="fu">augsynth</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/augsynth/man/augsynth.html" class="external-link">augsynth</a></span><span class="op">(</span></span>
+<span><span class="va">synthetic_control_model</span> <span class="op">&lt;-</span> <span class="fu">causewise</span><span class="fu">:::</span><span class="fu">augsynth</span><span class="op">(</span></span>
 <span>    form <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/formula.html" class="external-link">as.formula</a></span><span class="op">(</span><span class="st">"Y ~ D"</span><span class="op">)</span>,</span>
 <span>    unit <span class="op">=</span> <span class="va">location</span>,</span>
 <span>    time <span class="op">=</span> <span class="va">time</span>,</span>
@@ -377,7 +376,6 @@ Post-Treatment Period (i.e. day 91):</p>
 <span>    scm <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>    fixedeff <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; One outcome and one treatment time found. Running single_augsynth.</span></span>
 <span></span>
 <span></span>
 <span><span class="co"># 4) Collect the residuals (i.e. the error / the ATT) between what the new model predicted.</span></span>
@@ -414,7 +412,7 @@ associated to each H0 value:</p>
 <span>  <span class="va">new_geo_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="op">(</span><span class="va">new_geo_data</span><span class="op">$</span><span class="va">time</span> <span class="op">==</span> <span class="va">day_of_interest</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">GeoTestData_Test</span><span class="op">$</span><span class="va">location</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">treated_locations</span><span class="op">)</span><span class="op">]</span> <span class="op">&lt;-</span> <span class="va">new_geo_data</span><span class="op">$</span><span class="va">Y</span><span class="op">[</span><span class="op">(</span><span class="va">new_geo_data</span><span class="op">$</span><span class="va">time</span> <span class="op">==</span> <span class="va">day_of_interest</span><span class="op">)</span> <span class="op">&amp;</span> <span class="op">(</span><span class="va">GeoTestData_Test</span><span class="op">$</span><span class="va">location</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="va">treated_locations</span><span class="op">)</span><span class="op">]</span> <span class="op">-</span> <span class="va">h0</span></span>
 <span>  </span>
 <span>  <span class="va">synthetic_control_model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span></span>
-<span>      <span class="fu">augsynth</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/augsynth/man/augsynth.html" class="external-link">augsynth</a></span><span class="op">(</span></span>
+<span>      <span class="fu">causewise</span><span class="fu">:::</span><span class="fu">augsynth</span><span class="op">(</span></span>
 <span>      form <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/formula.html" class="external-link">as.formula</a></span><span class="op">(</span><span class="st">"Y ~ D"</span><span class="op">)</span>,</span>
 <span>      unit <span class="op">=</span> <span class="va">location</span>,</span>
 <span>      time <span class="op">=</span> <span class="va">time</span>,</span>
@@ -511,7 +509,7 @@ quantiles from the upper/lower bound</li>
 <span>  </span>
 <span>  <span class="co"># 2) We train another Augmented Synthetic Control Model </span></span>
 <span>  <span class="va">model</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/message.html" class="external-link">suppressMessages</a></span><span class="op">(</span></span>
-<span>    <span class="fu">augsynth</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/augsynth/man/augsynth.html" class="external-link">augsynth</a></span><span class="op">(</span></span>
+<span>    <span class="fu">causewise</span><span class="fu">:::</span><span class="fu">augsynth</span><span class="op">(</span></span>
 <span>      form <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/formula.html" class="external-link">as.formula</a></span><span class="op">(</span><span class="st">"Y ~ D"</span><span class="op">)</span>,</span>
 <span>      unit <span class="op">=</span> <span class="va">location</span>,</span>
 <span>      time <span class="op">=</span> <span class="va">time</span>,</span>

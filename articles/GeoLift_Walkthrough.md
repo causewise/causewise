@@ -48,8 +48,7 @@ repository](https://github.com/facebookincubator/GeoLift/) using the
 
 ## Install remotes if noy already installed
 install.packages("remotes", repos = "http://cran.us.r-project.org")
-## Install augsynth & GeoLift from GitHub
-remotes::install_github("ebenmichael/augsynth")
+## Install causewise from GitHub
 remotes::install_github("causewise/causewise")
 ```
 
@@ -598,7 +597,6 @@ weights <- GetWeights(
   pretreatment_end_time = 90,
   fixed_effects = TRUE
 )
-#> One outcome and one treatment time found. Running single_augsynth.
 
 # Top weights
 head(dplyr::arrange(weights, desc(weight)))

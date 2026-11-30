@@ -41,11 +41,15 @@ print(x, ...)
 
   String that specifies the type of GeoLift test to be performed:
 
-  - "standard": Standard GeoLift test where ads are shown to test
-    regions. Defualt.
+  "standard":
 
-  - "inverse": Inverse or Negative GeoLift test where the test group is
-    holded-out from the treatment.
+  :   Standard GeoLift test where ads are shown to test regions.
+      Defualt.
+
+  "inverse":
+
+  :   Inverse or Negative GeoLift test where the test group is
+      holded-out from the treatment.
 
 - ROAS:
 
@@ -61,22 +65,32 @@ print(x, ...)
   A string indicating the method used to calculate the aggregate ATT
   Confidence Intervals.
 
-  - "conformal": Conformal Inference. Defualt.
+  "conformal":
 
-  - "jackknife+": Jackknife+ (exclusively for stat_test = "Total").
+  :   Conformal Inference. Defualt.
+
+  "jackknife+":
+
+  :   Jackknife+ (exclusively for stat_test = "Total").
 
 - stat_test:
 
   A string indicating the test statistic.
 
-  - "Total": The test statistic is the sum of all treatment effects,
-    i.e. sum(abs(x)). Default.
+  "Total":
 
-  - "Negative": One-sided test against positive effects i.e. -sum(x).
-    Recommended for Negative Lift tests.
+  :   The test statistic is the sum of all treatment effects, i.e.
+      sum(abs(x)). Default.
 
-  - "Positive": One-sided test against negative effects i.e. sum(x).
-    Recommended for Positive Lift tests.
+  "Negative":
+
+  :   One-sided test against positive effects i.e. -sum(x). Recommended
+      for Negative Lift tests.
+
+  "Positive":
+
+  :   One-sided test against negative effects i.e. sum(x). Recommended
+      for Positive Lift tests.
 
 - x:
 
@@ -90,8 +104,12 @@ print(x, ...)
 
 A list with two objects:
 
-- "results": Data frame with all pairwise comparisons and required iROAS
-  needed to declare a winner for the multi-cell test.
+- "results"::
 
-- "simulations": The complete data frame of all simulations for all
-  pairwise comparisons.
+  Data frame with all pairwise comparisons and required iROAS needed to
+  declare a winner for the multi-cell test.
+
+- "simulations"::
+
+  The complete data frame of all simulations for all pairwise
+  comparisons.
