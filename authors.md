@@ -1,0 +1,33 @@
+# Authors and Citation
+
+## Authors
+
+- **Arturo Esquerra**. Author, maintainer.
+
+- **Nicolas Cruces**. Author.
+
+- **Kanishka Panchal**. Contributor.
+
+- **Michael Khalil**. Contributor.
+
+- **Jussan Nascimento**. Contributor.
+
+- **Meta Platforms, Inc. and its affiliates**. Copyright holder.  
+  Copyright holder of the original GeoLift code
+
+## Citation
+
+Source:
+[`DESCRIPTION`](https://github.com/causewise/causewise/blob/main/DESCRIPTION)
+
+Esquerra A, Cruces N (2026). *causewise: Geo-Experimentation and
+Incrementality Measurement*. R package version 3.0.0,
+<https://causewise.dev>.
+
+    @Manual{,
+      title = {causewise: Geo-Experimentation and Incrementality Measurement},
+      author = {Arturo Esquerra and Nicolas Cruces},
+      year = {2026},
+      note = {R package version 3.0.0},
+      url = {https://causewise.dev},
+    }

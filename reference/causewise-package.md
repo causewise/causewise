@@ -1,0 +1,39 @@
+# causewise: Geo-Experimentation and Incrementality Measurement
+
+causewise is an end-to-end geo-experimentation package to design tests
+(market selection and power analysis) and measure the true incremental
+effect (lift) of marketing campaigns. It continues the GeoLift package,
+created by the same author, and keeps its function names so that
+existing GeoLift code runs after replacing
+[`library(GeoLift)`](https://rdrr.io/r/base/library.html) with
+[`library(causewise)`](https://causewise.dev). causewise is not
+affiliated with or endorsed by Meta.
+
+## See also
+
+Useful links:
+
+- <https://github.com/causewise/causewise>
+
+- Report bugs at <https://github.com/causewise/causewise/issues>
+
+## Author
+
+**Maintainer**: Arturo Esquerra <aesquerrac@gmail.com>
+
+Authors:
+
+- Arturo Esquerra <aesquerrac@gmail.com>
+
+- Nicolas Cruces <nicolascruces1994@gmail.com>
+
+Other contributors:
+
+- Kanishka Panchal <kpanchal@meta.com> \[contributor\]
+
+- Michael Khalil <michaelkhalil@meta.com> \[contributor\]
+
+- Jussan Nascimento <jussan@meta.com> \[contributor\]
+
+- Meta Platforms, Inc. and its affiliates (Copyright holder of the
+  original GeoLift code) \[copyright holder\]
