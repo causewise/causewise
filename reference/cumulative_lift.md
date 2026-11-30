@@ -89,9 +89,11 @@ cumulative_lift(
       to improve fit for larger panels (more than 40 locations and 100
       time-stamps.
 
-  "best:
+  "best":
 
-  :   Fits the model with the lowest Scaled L2 Imbalance.
+  :   Fits "none", "ridge" and (with more than one treatment location)
+      "GSYN", and keeps the one with the lowest Scaled L2 Imbalance.
+      Ties go to the simpler model.
 
 - fixed_effects:
 

@@ -721,7 +721,7 @@ GeoTest
 #> 
 #> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
 #> 
-#> There is a 1.3% chance of observing an effect this large or larger assuming treatment effect is zero.
+#> There is a 1.2% chance of observing an effect this large or larger assuming treatment effect is zero.
 ```
 
 The results show that the campaigns led to a 5.4% lift in units sold
@@ -884,7 +884,7 @@ GeoTestBest <- GeoLift(
   treatment_end_time = 105,
   model = "best"
 )
-#> Selected Ridge as best model.
+#> Selected model "ridge" (Scaled L2 Imbalance: none = 0.164, ridge = 0.163, GSYN = 0.164).
 GeoTestBest
 #> 
 #> GeoLift Output
@@ -904,7 +904,7 @@ GeoTestBest
 #> 
 #> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
 #> 
-#> There is a 1.3% chance of observing an effect this large or larger assuming treatment effect is zero.
+#> There is a 1% chance of observing an effect this large or larger assuming treatment effect is zero.
 summary(GeoTestBest)
 #> 
 #> GeoLift Results Summary

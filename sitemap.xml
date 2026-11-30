@@ -38,8 +38,10 @@
 <url><loc>https://causewise.dev/reference/absolute_value.plot.html</loc></url>
 <url><loc>https://causewise.dev/reference/build_cluster.html</loc></url>
 <url><loc>https://causewise.dev/reference/causewise-package.html</loc></url>
+<url><loc>https://causewise.dev/reference/check_simulation_model.html</loc></url>
 <url><loc>https://causewise.dev/reference/cumulative_lift.html</loc></url>
 <url><loc>https://causewise.dev/reference/cumulative_value.plot.html</loc></url>
+<url><loc>https://causewise.dev/reference/draw_task_seeds.html</loc></url>
 <url><loc>https://causewise.dev/reference/fn_treatment.html</loc></url>
 <url><loc>https://causewise.dev/reference/get_date_from_test_periods.html</loc></url>
 <url><loc>https://causewise.dev/reference/index.html</loc></url>
@@ -47,7 +49,9 @@
 <url><loc>https://causewise.dev/reference/plotCorrels.html</loc></url>
 <url><loc>https://causewise.dev/reference/pvalueCalc.html</loc></url>
 <url><loc>https://causewise.dev/reference/run_simulations.html</loc></url>
+<url><loc>https://causewise.dev/reference/select_best_model.html</loc></url>
 <url><loc>https://causewise.dev/reference/stochastic_market_selector.html</loc></url>
 <url><loc>https://causewise.dev/reference/type_of_test.html</loc></url>
+<url><loc>https://causewise.dev/reference/with_task_seed.html</loc></url>
 </urlset>
 

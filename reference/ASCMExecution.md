@@ -79,10 +79,6 @@ ASCMExecution(
       to improve fit for larger panels (more than 40 locations and 100
       time-stamps.
 
-  "best:
-
-  :   Fits the model with the lowest Scaled L2 Imbalance.
-
 - fixed_effects:
 
   A logic flag indicating whether to include unit fixed effects in the
