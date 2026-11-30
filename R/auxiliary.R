@@ -7,6 +7,25 @@
 # CorrelationCoefficient, GetWeights
 
 
+#' Check that an optional package is installed.
+#'
+#' @param pkg Package name.
+#' @param feature Short description of the feature that needs it.
+#' @return `TRUE`, invisibly. Raises an error with installation instructions
+#'   when the package is missing.
+#' @keywords internal
+check_suggested <- function(pkg, feature) {
+  if (!requireNamespace(pkg, quietly = TRUE)) {
+    stop(
+      feature, " requires the \"", pkg, "\" package. Install it with ",
+      "install.packages(\"", pkg, "\").",
+      call. = FALSE
+    )
+  }
+  invisible(TRUE)
+}
+
+
 #' Auxiliary function to generate the treatment variable D.
 #'
 #' @description

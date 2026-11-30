@@ -15,17 +15,12 @@
 #' @aliases causewise
 #' @import dplyr
 #' @import tidyr
-#' @importFrom directlabels geom_dl dl.combine
 #' @importFrom doParallel registerDoParallel
 #' @importFrom dplyr add_row arrange bind_rows coalesce dense_rank desc distinct filter group_by inner_join left_join mutate rename rename_with row_number sample_n select slice slice_max slice_min summarise summarize tibble "%>%"
 #' @importFrom foreach foreach
-#' @importFrom ggplot2 aes coord_cartesian element_blank element_text geom_hline geom_line geom_ribbon geom_segment geom_smooth geom_vline ggplot ggtitle guides guide_legend labs scale_color_manual scale_colour_manual scale_fill_manual scale_x_continuous scale_y_continuous sec_axis theme theme_minimal xlab xlim ylab ylim
+#' @importFrom ggplot2 aes geom_text coord_cartesian element_blank element_text geom_hline geom_line geom_ribbon geom_segment geom_smooth geom_vline ggplot ggtitle guides guide_legend labs scale_color_manual scale_colour_manual scale_fill_manual scale_x_continuous scale_y_continuous sec_axis theme theme_minimal xlab xlim ylab ylim
 #' @importFrom gridExtra grid.arrange
-#' @import gsynth
-#' @importFrom knitr kable opts_chunk
 #' @importFrom lifecycle badge
-#' @importFrom MarketMatching best_matches
-#' @importFrom panelView panelview
 #' @importFrom progress progress_bar
 #' @importFrom rlang := sym
 #' @importFrom scales percent_format pretty_breaks
@@ -83,6 +78,7 @@ utils::globalVariables(
     "location_2",
     "Locs",
     "lower",
+    "label_y",
     "lower_bound",
     "main",
     "mean_L2ScaledImbalance",

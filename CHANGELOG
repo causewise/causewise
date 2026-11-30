@@ -39,6 +39,18 @@ Changes:
   candidate's Scaled L2 Imbalance; GetWeights() now supports "best"; power and
   market selection functions reject unsupported models with a clear error;
   documentation corrected. GSYN fits again with gsynth >= 1.3.
+* Lighter installation: gsynth, MarketMatching and panelView are now optional
+  (Suggests) and only needed for model = "GSYN", market selection with
+  dtw > 0, and plot(type = "TreatmentSchedule"); causewise explains how to
+  install them when needed. directlabels and knitr are no longer required.
+  This cuts the dependency tree from 89 to 45 packages (compiled packages from
+  42 to 21), removing CausalImpact, bsts, Boom, fixest and fect, which caused
+  most installation failures (legacy #188, #156, #46).
+* Plot cleanup: replaced deprecated ggplot2 `size` with `linewidth`; GeoPlot
+  labels no longer need directlabels and are spaced to avoid overlaps;
+  confidence bands are drawn only where they exist (no more "Removed rows"
+  warnings); the smoothed power curve is skipped when there are fewer than 6
+  effect sizes, where LOESS is unstable. Plots now produce no warnings.
 * Power and market selection simulations are now reproducible: set.seed()
   before the call gives identical results whether it runs in parallel or not
   and regardless of the number of workers. Because each simulation now has its

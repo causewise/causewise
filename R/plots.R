@@ -7,6 +7,29 @@
 # plot.MultiCellPower, plot.GeoLiftMultiCell
 
 
+#' Spread label positions so neighbouring labels do not overlap.
+#'
+#' @param y Numeric vector of label positions.
+#' @param min_gap Minimum vertical distance between consecutive labels.
+#' @return Adjusted positions, in the original order, centred on the
+#'   original positions.
+#' @keywords internal
+spread_labels <- function(y, min_gap) {
+  if (length(y) < 2 || !is.finite(min_gap) || min_gap <= 0) {
+    return(y)
+  }
+  ord <- order(y)
+  adjusted <- y[ord]
+  for (i in seq_along(adjusted)[-1]) {
+    adjusted[i] <- max(adjusted[i], adjusted[i - 1] + min_gap)
+  }
+  adjusted <- adjusted - (mean(adjusted) - mean(y[ord]))
+  out <- numeric(length(y))
+  out[ord] <- adjusted
+  out
+}
+
+
 #' Plotting function for Exploratory Analysis.
 #'
 #' @description
@@ -43,10 +66,20 @@ GeoPlot <- function(data,
     size_vline <- 0.8
   }
 
-  p <- ggplot(data, aes(y = !!sym(Y_id), x = !!sym(time_id), colour = !!sym(location_id), label = !!sym(location_id))) +
+  last_points <- data[data[[time_id]] == max(data[[time_id]]), , drop = FALSE]
+  last_points$label_y <- spread_labels(
+    last_points[[Y_id]],
+    min_gap = 0.025 * diff(range(data[[Y_id]], na.rm = TRUE))
+  )
+
+  p <- ggplot(data, aes(y = !!sym(Y_id), x = !!sym(time_id), colour = !!sym(location_id))) +
     geom_line(show.legend = FALSE) +
-    geom_vline(xintercept = treatment_start, linetype = "dashed", size = size_vline, color = "grey35") +
-    geom_dl(aes(label = !!sym(location_id)), method = list(dl.combine("last.points"), cex = 0.8)) +
+    geom_vline(xintercept = treatment_start, linetype = "dashed", linewidth = size_vline, color = "grey35") +
+    geom_text(
+      data = last_points,
+      aes(y = label_y, label = !!sym(location_id)),
+      hjust = -0.1, size = 3, show.legend = FALSE
+    ) +
     xlim(0, 1.15 * (max(data[[time_id]]))) +
     labs(y = KPI_id, caption = notes) +
     theme_minimal()
@@ -133,7 +166,8 @@ plot.GeoLiftPower <- function(x,
       scale_x_continuous(labels = scales::percent_format(accuracy = 1))
   }
 
-  if (smoothed_values == TRUE) {
+  # LOESS needs several points; with only a few effect sizes it is unstable.
+  if (smoothed_values == TRUE && length(unique(PowerPlot_data$EffectSize)) >= 6) {
     final_legend <- c(final_legend, c("Smoothed Values" = "#52854C"))
     PowerPlot_graph <- PowerPlot_graph +
       geom_smooth(
@@ -149,7 +183,7 @@ plot.GeoLiftPower <- function(x,
   if (actual_values == TRUE) {
     final_legend <- c(final_legend, c("Actual Values" = "#4B4196"))
     PowerPlot_graph <- PowerPlot_graph +
-      geom_line(size = 0.62, alpha = 0.5, aes(colour = "Actual Values"))
+      geom_line(linewidth = 0.62, alpha = 0.5, aes(colour = "Actual Values"))
   }
 
   if (show_mde == TRUE) {
@@ -215,6 +249,7 @@ plot.GeoLift <- function(x,
   }
 
   if (type == "TreatmentSchedule") {
+    check_suggested("panelView", "plot(type = \"TreatmentSchedule\")")
     panelView::panelview(Y ~ D, data = x$data, index = c("location", "time"), pre.post = TRUE)
   } else if (tolower(type) %in% c("att", "incrementality")) {
     absolute_value.plot(
@@ -353,7 +388,10 @@ Lift.plot <- function(GeoLift,
       aes(y = c_obs, color = "Control"),
       linetype = "dashed", alpha = 1.5
     ) +
-    geom_ribbon(aes(ymin = c_obs_lower_bound, ymax = c_obs_upper_bound), alpha = 0.2) +
+    geom_ribbon(
+      data = function(d) d[!is.na(d$c_obs_lower_bound) & !is.na(d$c_obs_upper_bound), ],
+      aes(ymin = c_obs_lower_bound, ymax = c_obs_upper_bound), alpha = 0.2
+    ) +
     geom_line(
       aes(y = t_obs, color = "Treatment")
     ) +
@@ -509,7 +547,7 @@ absolute_value.plot <- function(GeoLift,
 
 
   ggplot(df, aes(x = Time, y = Estimate, fill = post_treatment)) +
-    geom_line(linetype = "dashed", color = "#373472", size = 0.75) +
+    geom_line(linetype = "dashed", color = "#373472", linewidth = 0.75) +
     geom_vline(xintercept = plot_dates$treatment_start, linetype = "dashed", alpha = 0.3) +
     geom_vline(
       xintercept = (plot_dates$treatment_end - post_treatment_periods),
@@ -530,7 +568,10 @@ absolute_value.plot <- function(GeoLift,
       ),
       linetype = rope_linetype, colour = "darkgrey"
     ) +
-    geom_ribbon(aes(ymin = lower_bound, ymax = upper_bound), alpha = 0.2) + # 4B4196
+    geom_ribbon(
+      data = function(d) d[!is.na(d$lower_bound) & !is.na(d$upper_bound), ],
+      aes(ymin = lower_bound, ymax = upper_bound), alpha = 0.2
+    ) + # 4B4196
     scale_fill_manual(
       breaks = c("Post-treatment Period", "Treatment Period"),
       values = c("gray44", "#4B4196"),
@@ -643,7 +684,10 @@ cumulative_value.plot <- function(data,
     aes(x = Time, y = incremental, group = 1)
   ) +
     geom_line(linetype = "dashed", color = "#373472") +
-    geom_ribbon(aes(ymin = incremental_lb, ymax = incremental_ub), alpha = 0.2, fill = "#4B4196") +
+    geom_ribbon(
+      data = function(d) d[!is.na(d$incremental_lb) & !is.na(d$incremental_ub), ],
+      aes(ymin = incremental_lb, ymax = incremental_ub), alpha = 0.2, fill = "#4B4196"
+    ) +
     theme_minimal() +
     labs(
       y = "Incremental Values",

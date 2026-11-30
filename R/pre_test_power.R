@@ -64,6 +64,7 @@ MarketSelection <- function(data,
     best_controls <- MarketCorrelations(data)
   } else {
     # Find the best matches based on DTW
+    check_suggested("MarketMatching", "Market selection with dtw > 0")
     mm <- MarketMatching::best_matches(
       data = data,
       id_variable = "location",
@@ -1367,7 +1368,7 @@ NumberLocations <- function(data,
       print(resultsM)
 
       powerplot <- ggplot(resultsM, aes(y = mean_pow, x = n)) +
-        geom_line(color = "#52854C", size = 0.95) +
+        geom_line(color = "#52854C", linewidth = 0.95) +
         ylim(0, 1) +
         ggtitle("Average Power By Number of Locations") +
         xlab("Number of Locations") +
@@ -1376,7 +1377,7 @@ NumberLocations <- function(data,
         theme_minimal()
 
       imbalanceplot <- ggplot(resultsM, aes(y = mean_L2ScaledImbalance, x = n)) +
-        geom_line(color = "#7030A0", size = 0.95) +
+        geom_line(color = "#7030A0", linewidth = 0.95) +
         ylim(0, 1) +
         ggtitle("Average Scaled L2 Imbalance By Number of Locations") +
         xlab("Number of Locations") +
@@ -1389,7 +1390,7 @@ NumberLocations <- function(data,
       print(resultsM[, -2])
 
       imbalanceplot <- ggplot(resultsM, aes(y = mean_L2ScaledImbalance, x = n)) +
-        geom_line(color = "#7030A0", size = 0.95) +
+        geom_line(color = "#7030A0", linewidth = 0.95) +
         ylim(0, 1) +
         ggtitle("Average Scaled L2 Imbalance By Number of Locations") +
         xlab("Number of Locations") +

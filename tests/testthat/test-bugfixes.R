@@ -73,3 +73,24 @@ test_that("with_task_seed restores the session's RNG state", {
   with_task_seed(99, runif(5))
   expect_identical(runif(1), expected)
 })
+
+test_that("Optional packages give a clear installation message", {
+  expect_error(
+    check_suggested("notarealpackage123", "This feature"),
+    'install.packages\\("notarealpackage123"\\)'
+  )
+  expect_true(check_suggested("stats", "Anything"))
+})
+
+test_that("GeoPlot labels are spread apart and plotting raises no warnings", {
+  y <- c(10, 10.1, 10.2, 50)
+  spread <- spread_labels(y, min_gap = 1)
+  expect_true(all(diff(sort(spread)) >= 1 - 1e-9))
+  expect_equal(mean(spread), mean(y))
+  expect_identical(order(spread), order(y))
+
+  d <- read_test()
+  grDevices::pdf(NULL)
+  on.exit(grDevices::dev.off(), add = TRUE)
+  expect_no_warning(GeoPlot(d, Y_id = "Y", time_id = "time", location_id = "location", treatment_start = 91))
+})
