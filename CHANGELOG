@@ -1,3 +1,23 @@
+causewise v3.0.0 (Release date: unreleased)
+===========================================
+
+GeoLift is now causewise. This release continues GeoLift under a new name,
+maintained by its original author. Replace `library(GeoLift)` with
+`library(causewise)`; function names, arguments, and datasets are unchanged.
+
+Changes:
+* Renamed the package from GeoLift to causewise.
+* Fixed "Tibble columns must have compatible sizes" errors in GeoLift() and
+  plot() for tests with more than one treatment location (works around an
+  augsynth bug exposed by tibble >= 3.0).
+* Fixed dplyr::rename() calls that broke with dplyr >= 1.0 when column names
+  were passed as variables.
+* Fixed ProportionTotal_Y being computed from a tibble with as.numeric().
+* Added .groups to dplyr::summarize() calls and replaced mutate(col = NULL).
+* License metadata now matches the MIT license file (DESCRIPTION previously
+  said GPL).
+* augsynth is now installed automatically through the Remotes field.
+
 GeoLift v2.7.5 (Release date: 2026-01-09)
 =========================================
 

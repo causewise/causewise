@@ -31,7 +31,7 @@ If you reached this section, it likely means that you were able to successfully 
 From the Walkthrough example, we conducted a localized experiment in two locations (Chicago and Portland) for a period of 15 days. By using the GeoLift package, we were able to easily estimate the ATT of our marketing efforts on the two regions:
 
 ```{r GeoLift_Output}
-library(GeoLift)
+library(causewise)
 library(ggplot2)
 data(GeoLift_Test)
 

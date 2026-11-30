@@ -720,7 +720,7 @@ plot.GeoLiftMarketSelection <- function(x,
     }
   }
 
-  lifted <- suppressMessages(GeoLift::GeoLift(
+  lifted <- suppressMessages(GeoLift(
     Y_id = "Y",
     time_id = "time",
     location_id = "location",
@@ -900,7 +900,7 @@ plot.MultiCellMarketSelection <- function(x,
       }
     }
 
-    lifted <- suppressMessages(GeoLift::GeoLift(
+    lifted <- suppressMessages(GeoLift(
       Y_id = "Y",
       time_id = "time",
       location_id = "location",

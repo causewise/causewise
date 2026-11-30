@@ -1,45 +1,71 @@
+# causewise
 
-# GeoLift
-[![Project Status: Active  The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Project Status: Active – The project has reached a stable, usable state and is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-## Overview
-GeoLift is an end-to-end solution to measure Lift at a Geo-level using the latest developments in Synthetic Control Methods. Through this package it is possible to do a data-driven market selection for a geo-test using a variety of Power Calculators. Moreover, GeoLift features easy-to-use inference and plotting functionalities to analyze the results of a test.
+**Geo-experimentation and incrementality measurement, from the creator of GeoLift.**
 
-Check out the vignette for a more detailed description of the main functionalities of the package:
-- [GeoLift Walkthrough](https://github.com/facebookincubator/GeoLift/blob/main/vignettes/GeoLift_Walkthrough.md)
-- [GeoLift Multi-Cell Walkthrough](https://github.com/facebookincubator/GeoLift/blob/main/vignettes/GeoLift_MultiCell_Walkthrough.md)
-- [Incorporating Commuting Zones](https://github.com/facebookincubator/GeoLift/blob/main/vignettes/Incorporating_CommutingZones.md)
+causewise is an end-to-end solution to design geo-experiments and measure the
+true incremental effect (lift) of marketing campaigns. It helps you choose test
+markets with data-driven power analysis, and then estimates the lift, its
+uncertainty, and its return on investment once the test is over.
 
-## Requirements
-GeoLift requires or works with:
-- R version 4.0.0 or newer.
+causewise is the continuation of [GeoLift](https://github.com/facebookincubator/GeoLift-Legacy),
+the open-source geo-experimentation package I created at Meta. Meta has moved
+GeoLift to a legacy repository, so its development continues here, with fixes
+for current versions of R and its packages and a roadmap of new methods.
 
-## Installing GeoLift
-To install the package, first make sure that `remotes` and
-`augsynth` are installed.
+## Coming from GeoLift?
 
-```
-install.packages("remotes", repos='http://cran.us.r-project.org')
-remotes::install_github("ebenmichael/augsynth")
-```
+causewise keeps GeoLift's functions, arguments, and example datasets, so
+existing code keeps working. Replace
 
-Then, install the package from GitHub:
-
-```
-remotes::install_github("facebookincubator/GeoLift")
+```r
+library(GeoLift)
 ```
 
-To use Commuting Zones in GeoLift, please check the guide [here](https://facebookincubator.github.io/GeoLift/docs/GettingStarted/Walkthrough#using-commuting-zones)
+with
 
-## Contacts
-- aesquerrac@gmail.com, Arturo Esquerra, creator.
-- nicolascruces1994@gmail.com, Nicolas Cruces
-- kpanchal@meta.com, Kanishka Panchal, Meta Marketing Science Partner
-- michaelkhalil@meta.com, Michael Khalil, Meta Marketing Science Partner
-- jussan@meta.com, Jussan Nascimento, Meta Marketing Science Partner
+```r
+library(causewise)
+```
 
-## Join the GeoLift community
-- [Facebook page](https://www.facebook.com/groups/fbgeolift/)
+and everything else in your script stays the same (`GeoDataRead()`,
+`GeoLiftMarketSelection()`, `GeoLift()`, `GeoPlot()`, and so on).
 
-## License
-GeoLift is MIT licensed, as found in the LICENSE file.
+causewise 3.0.0 also fixes errors that GeoLift users hit with recent versions of
+R, dplyr, and tibble, including the "Tibble columns must have compatible sizes"
+error when analyzing tests with more than one treatment location.
+
+## Installation
+
+causewise requires R 4.0.0 or newer. Install it from GitHub (this also installs
+its `augsynth` dependency):
+
+```r
+install.packages("remotes")
+remotes::install_github("causewise/causewise")
+```
+
+## Documentation
+
+- [Walkthrough](vignettes/GeoLift_Walkthrough.md)
+- [Multi-cell walkthrough](vignettes/GeoLift_MultiCell_Walkthrough.md)
+- [Incorporating Commuting Zones](vignettes/Incorporating_CommutingZones.md)
+
+## Contact
+
+- Arturo Esquerra, creator and maintainer: aesquerrac@gmail.com
+- Please report bugs and request features in the [issue tracker](https://github.com/causewise/causewise/issues).
+
+## License and attribution
+
+causewise is MIT licensed, as found in the [LICENSE.md](LICENSE.md) file.
+
+causewise is based on GeoLift, © Meta Platforms, Inc. and its affiliates,
+released under the MIT license. The original copyright notice is retained in
+the source code as the license requires.
+
+causewise is an independent project. It is not affiliated with, sponsored by,
+or endorsed by Meta Platforms, Inc. "GeoLift" is used here only to describe the
+project's origin and compatibility.
