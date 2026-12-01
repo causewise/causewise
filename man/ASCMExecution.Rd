@@ -65,3 +65,10 @@ List object that contains:
 
 \code{ASCMExecution} executes the augmented synthetic controls package.
 }
+\examples{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+fit <- ASCMExecution(data = geo_test, treatment_locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105)
+fit$augsynth_model$scaled_l2_imbalance
+}

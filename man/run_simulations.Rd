@@ -10,8 +10,8 @@ run_simulations(
   treatment_durations,
   effect_sizes = 0,
   side_of_test = "two_sided",
-  conformal_type = conformal_type,
-  ns = ns,
+  conformal_type = "iid",
+  ns = 1000,
   lookback_window = 1,
   parallel = TRUE,
   ProgressBar = FALSE,
@@ -101,4 +101,14 @@ DataFrame that contains:
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 
 \code{run_simulations} computes simulations for each treatment market.
+}
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+run_simulations(geo_pre, treatment_combinations = matrix(c("chicago", "portland"), nrow = 1),
+  treatment_durations = 10, effect_sizes = c(0, 0.1), conformal_type = "iid",
+  ns = 100, parallel = FALSE)
+}
 }

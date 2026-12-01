@@ -20,4 +20,7 @@ Simulated data of daily conversions for 40 US cities for a period of 90 days.
 This data provides historica pre-intervention information to run power
 calculations for GeoLift.
 }
+\examples{
+head(GeoLift_PreTest)
+}
 \keyword{datasets}

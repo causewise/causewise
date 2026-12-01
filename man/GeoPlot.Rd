@@ -41,3 +41,9 @@ A plot of each location's time series.
 \code{GeoPlot} takes a data frame used for GeoLift to generate
 a plot of each location's time series.
 }
+\examples{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+GeoPlot(geo_test, Y_id = "Y", time_id = "time", location_id = "location",
+  treatment_start = 91)
+}

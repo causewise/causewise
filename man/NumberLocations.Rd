@@ -105,3 +105,12 @@ and still under active development.#'
 \code{NumberLocations} calculates power to determine the
 number of test periods with unknown test locations.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+NumberLocations(geo_pre, number_locations = c(2, 4), treatment_periods = 10,
+  n_sim = 5, plot = FALSE, parallel = FALSE)
+}
+}

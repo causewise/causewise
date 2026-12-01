@@ -29,13 +29,14 @@ Authors@R: c(
     person(given = "Meta Platforms, Inc. and its affiliates",
            role = c("cph"),
            comment = "Copyright holder of the original GeoLift code"))
-Description: End-to-end geo-experimentation: market selection, power
-    analysis, and inference to measure the incremental effect (lift) of
-    marketing campaigns at a geographic level. Builds on Augmented
-    Synthetic Control Methods and continues the GeoLift package, created by
-    the same author. Recommended for geographic aggregation levels of cities
-    or higher with daily or weekly data; at least 25 pre-treatment periods
-    and over 20 geo-units are recommended.
+Description: End-to-end geo-experimentation to measure the incremental
+    effect (lift) of marketing campaigns at a geographic level: market
+    selection, power analysis, and inference. Estimates counterfactuals with
+    the Augmented Synthetic Control Method (Ben-Michael, Feller and Rothstein,
+    2021) <doi:10.1080/01621459.2021.1929245> and builds confidence intervals
+    and p-values with conformal inference (Chernozhukov, Wuthrich and Zhu,
+    2021) <doi:10.1080/01621459.2021.1920957>. Continues the 'GeoLift' package
+    by the same author.
 License: MIT + file LICENSE
 URL: https://causewise.dev, https://github.com/causewise/causewise
 BugReports: https://github.com/causewise/causewise/issues
@@ -63,7 +64,6 @@ Imports:
 Encoding: UTF-8
 LazyData: true
 Suggests:
-    CommutingZones,
     gsynth (>= 1.3.0),
     knitr,
     MarketMatching,

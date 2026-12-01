@@ -11,3 +11,6 @@ LICENSE.md
 ^_pkgdown\.yml$
 ^docs$
 ^pkgdown$
+^vignettes/articles$
+^cran-comments\.md$
+^CRAN-SUBMISSION$

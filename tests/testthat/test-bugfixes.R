@@ -94,3 +94,21 @@ test_that("GeoPlot labels are spread apart and plotting raises no warnings", {
   on.exit(grDevices::dev.off(), add = TRUE)
   expect_no_warning(GeoPlot(d, Y_id = "Y", time_id = "time", location_id = "location", treatment_start = 91))
 })
+
+test_that("ReplaceTreatmentSplit works when the data has no treatment column", {
+  d <- read_test()
+  out <- suppressMessages(ReplaceTreatmentSplit(
+    treatment_locations = c("chicago", "portland"), data = d,
+    treatment_start_time = 91, treatment_end_time = 105, model = "none"
+  ))
+  expect_equal(nrow(out$data), nrow(d))
+  expect_false("D" %in% names(out$data))
+})
+
+test_that("Power search functions run with their default inference settings", {
+  d <- read_pretest()
+  set.seed(1)
+  expect_no_error(suppressMessages(GeoLiftPower.search(
+    d, treatment_periods = 10, N = 2, top_results = 2, parallel = FALSE
+  )))
+})

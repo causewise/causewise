@@ -22,3 +22,8 @@ market in the first column, ordering them by their correlation factor.
 \code{MarketCorrelations} calculates a notion of similarity between markets
 to help inform the combinations of treatments.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+MarketCorrelations(geo_pre)[1:3, 1:4]
+}

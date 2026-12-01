@@ -21,4 +21,7 @@ pre-intervention days followed by a 15-day campaign on the cities of chicago
 and portland. This dataset provides information to run a GeoLift test for the
 two markets that received an intervention.
 }
+\examples{
+head(GeoLift_Test)
+}
 \keyword{datasets}

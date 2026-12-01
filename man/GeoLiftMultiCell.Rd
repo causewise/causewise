@@ -165,3 +165,14 @@ default.}
 
 \code{GeoLiftMultiCell} performs inference for a Multi-Cell GeoLift.
 }
+\examples{
+\donttest{
+geo_mc <- GeoDataRead(GeoLift_Test_MultiCell, date_id = "date",
+  location_id = "location", Y_id = "Y", format = "yyyy-mm-dd")
+cells <- list(cell_1 = list("chicago", "cincinnati"),
+  cell_2 = list("honolulu", "indianapolis"))
+results <- GeoLiftMultiCell(data = geo_mc, locations = cells,
+  treatment_start_time = 91, treatment_end_time = 105, grid_size = 20, ns = 100)
+results
+}
+}

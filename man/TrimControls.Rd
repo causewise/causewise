@@ -50,3 +50,11 @@ in order to reduce run-times with minimal loss of precision. In general,
 it is recommended to have 4 to 5 times the number of controls locations
 than the ones we have for test locations.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+trimmed <- TrimControls(geo_pre, max_controls = 10,
+  test_locations = c("chicago", "portland"))
+unique(trimmed$location)
+}

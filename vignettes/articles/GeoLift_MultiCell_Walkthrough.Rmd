@@ -1,3 +1,7 @@
+---
+title: "Multi-cell walkthrough"
+---
+
 # Multi-Cell GeoLift Walkthrough
 
 ---

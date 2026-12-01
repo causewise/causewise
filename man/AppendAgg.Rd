@@ -25,3 +25,8 @@ and total KPI (total).
 Append the aggregated KPI values for the test market and all markets to the
 \code{GeoDataRead} object.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+head(AppendAgg(geo_pre, locs = c("chicago", "portland")))
+}

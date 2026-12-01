@@ -51,3 +51,12 @@ Daily Incremental or ATT plot.
 
 \code{absolute_value.plot} returns chart for daily absolute values using GeoLift output.
 }
+\examples{
+\donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105)
+absolute_value.plot(lift, plot_type = "ATT")
+}
+}

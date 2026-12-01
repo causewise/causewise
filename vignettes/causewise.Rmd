@@ -1,0 +1,122 @@
+---
+title: "Get started with causewise"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Get started with causewise}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.width = 7,
+  fig.height = 4.5,
+  warning = FALSE
+)
+```
+
+causewise measures the incremental effect (lift) of a marketing campaign with
+a geo-experiment: the campaign runs in some locations (the test group), and an
+Augmented Synthetic Control built from the other locations estimates what would
+have happened without it.
+
+A geo-experiment has two stages:
+
+1. **Design**: choose test locations and a test length that give enough power
+   to detect the effect you expect (`GeoLiftMarketSelection()`).
+2. **Analysis**: once the test has run, estimate the lift and its uncertainty
+   (`GeoLift()`).
+
+This vignette shows both with the example data that ships with causewise. The
+[full walkthrough](https://causewise.dev/articles/GeoLift_Walkthrough.html)
+covers every option in detail.
+
+causewise continues the GeoLift package. If you have GeoLift code, replace
+`library(GeoLift)` with `library(causewise)` and it will keep working.
+
+```{r setup}
+library(causewise)
+```
+
+## Read the data
+
+`GeoDataRead()` turns a data frame with one row per location and date into
+the panel format causewise uses: a `location`, a `time` index starting at 1,
+and the outcome `Y`.
+
+```{r read}
+data(GeoLift_Test)
+geo_data <- GeoDataRead(
+  data = GeoLift_Test,
+  date_id = "date",
+  location_id = "location",
+  Y_id = "Y",
+  format = "yyyy-mm-dd"
+)
+head(geo_data)
+```
+
+In this example the campaign ran in Chicago and Portland from period 91 to
+period 105.
+
+## Design a test
+
+Before a campaign, `GeoLiftMarketSelection()` simulates tests on historical
+data to rank candidate test groups by power, minimum detectable effect, and
+cost. It runs many simulations, so it is not evaluated here.
+
+```{r design, eval = FALSE}
+data(GeoLift_PreTest)
+pre_test <- GeoDataRead(
+  data = GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd"
+)
+
+set.seed(1)
+markets <- GeoLiftMarketSelection(
+  data = pre_test,
+  treatment_periods = c(10, 15),
+  N = c(2, 3, 4),
+  effect_size = seq(0, 0.3, 0.05),
+  include_markets = "chicago",
+  cpic = 7.5,
+  budget = 100000,
+  alpha = 0.1,
+  parallel = FALSE
+)
+markets
+plot(markets, market_ID = 1)
+```
+
+## Analyze a test
+
+```{r analyze}
+lift <- GeoLift(
+  Y_id = "Y",
+  data = geo_data,
+  locations = c("chicago", "portland"),
+  treatment_start_time = 91,
+  treatment_end_time = 105
+)
+lift
+```
+
+`summary()` adds balance statistics and the weights of the synthetic control.
+
+```{r summary}
+summary(lift)
+```
+
+The lift plot compares the test locations with their synthetic control.
+
+```{r plot}
+plot(lift, type = "Lift")
+```
+
+## Learn more
+
+- [Full walkthrough](https://causewise.dev/articles/GeoLift_Walkthrough.html)
+- [Multi-cell tests](https://causewise.dev/articles/GeoLift_MultiCell_Walkthrough.html)
+- [Function reference](https://causewise.dev/reference/)

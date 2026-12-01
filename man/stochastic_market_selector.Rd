@@ -37,3 +37,8 @@ by randomly sampling from the \code{similarity_matrix}.
 It gets groups of 2 elements and samples one of them. It repeats
 this process until the \code{treatment_size} is equal to the sample.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+head(stochastic_market_selector(2, MarketSelection(geo_pre)))
+}

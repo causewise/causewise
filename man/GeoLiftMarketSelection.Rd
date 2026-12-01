@@ -200,3 +200,15 @@ Includes the data set, model, fixed-effects, and CPIC parameters.}
 \code{GeoLiftMarketSelection} provides a ranking of test markets  for a
 GeoLift test based on a power analysis.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- GeoLiftMarketSelection(data = geo_pre, treatment_periods = 10, N = 2,
+  effect_size = c(0, 0.1, 0.2), include_markets = "chicago", cpic = 7.5,
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+markets
+plot(markets, market_ID = 1)
+}
+}

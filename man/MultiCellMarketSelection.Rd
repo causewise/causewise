@@ -198,3 +198,16 @@ split the data set into k similar partitions.
 \code{GetMultiCellWeights} returns the synthetic control weights as a data frame
 for a given test set-up.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+  effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+markets
+weights <- GetMultiCellWeights(markets, test_markets = list(cell_1 = 1, cell_2 = 1))
+head(weights)
+}
+}

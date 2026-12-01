@@ -96,6 +96,18 @@
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+#'   effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+#'   alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#' markets
+#' weights <- GetMultiCellWeights(markets, test_markets = list(cell_1 = 1, cell_2 = 1))
+#' head(weights)
+#' }
 MultiCellMarketSelection <- function(data,
                                      k = 2,
                                      sampling_method = "systematic",
@@ -352,6 +364,19 @@ print.MultiCellMarketSelection <- function(x, ...) {
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+#'   effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+#'   alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#' markets
+#' power <- MultiCellPower(markets, test_markets = list(cell_1 = 1, cell_2 = 1),
+#'   effect_size = c(0, 0.1, 0.2), ns = 100)
+#' power
+#' }
 MultiCellPower <- function(x,
                            test_markets = list(),
                            effect_size = seq(-0.25, 0.25, 0.05),
@@ -524,6 +549,19 @@ print.MultiCellPower <- function(x, ...) {
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+#'   effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+#'   alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#' markets
+#' power <- MultiCellPower(markets, test_markets = list(cell_1 = 1, cell_2 = 1),
+#'   effect_size = c(0, 0.1, 0.2), ns = 100)
+#' MultiCellWinner(power, effect_size = 0.1, ROAS = c(1, 2), stat_test = "Positive")
+#' }
 MultiCellWinner <- function(multicell_power_obj,
                             effect_size = NULL,
                             geolift_type = "standard",
@@ -797,6 +835,16 @@ print.MultiCellWinner <- function(x, ...) {
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_mc <- GeoDataRead(GeoLift_Test_MultiCell, date_id = "date",
+#'   location_id = "location", Y_id = "Y", format = "yyyy-mm-dd")
+#' cells <- list(cell_1 = list("chicago", "cincinnati"),
+#'   cell_2 = list("honolulu", "indianapolis"))
+#' results <- GeoLiftMultiCell(data = geo_mc, locations = cells,
+#'   treatment_start_time = 91, treatment_end_time = 105, grid_size = 20, ns = 100)
+#' results
+#' }
 GeoLiftMultiCell <- function(Y_id = "Y",
                              time_id = "time",
                              location_id = "location",

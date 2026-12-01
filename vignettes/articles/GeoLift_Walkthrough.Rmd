@@ -6,10 +6,6 @@ output:
   pdf_document: default
   md_document:
     variant: markdown_github
-vignette: >
-  %\VignetteIndexEntry{GeoLift_Walkthrough}
-  %\VignetteEngine{knitr::rmarkdown}
-  %\VignetteEncoding{UTF-8}
 ---
 
 ```{r, include = FALSE}
@@ -39,7 +35,7 @@ GeoLift is Meta's open-source solution to measure Lift at a geographical level. 
   
 ## Installation
   
-You can install `GeoLift` from our [GitHub repository](https://github.com/facebookincubator/GeoLift/) using the `remotes` package.
+You can install `GeoLift` from our [GitHub repository](https://github.com/causewise/causewise) using the `remotes` package.
 
 ```{r install, results="hide", message=F, eval=F}
 ## Install remotes if noy already installed

@@ -46,6 +46,11 @@ check_suggested <- function(pkg, feature) {
 #' Data frame with the additional treatment variable (D).
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' tail(fn_treatment(geo_pre, locations = "chicago", treatment_start_time = 81,
+#'   treatment_end_time = 90))
 fn_treatment <- function(df,
                          locations,
                          treatment_start_time,
@@ -75,6 +80,12 @@ fn_treatment <- function(df,
 #' @return
 #' Cluster object that will parallelize operations.
 #' @export
+#' @examples
+#' \dontrun{
+#' # Uses all but one of the machine's cores.
+#' cl <- build_cluster("sequential")
+#' parallel::stopCluster(cl)
+#' }
 build_cluster <- function(parallel_setup) {
   message("Setting up cluster.")
   if (parallel_setup == "sequential") {
@@ -139,6 +150,10 @@ build_cluster <- function(parallel_setup) {
 #' is not met, it returns the original treatment sizes.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' limit_test_markets(MarketSelection(geo_pre), treatment_sizes = c(2, 3, 50))
 limit_test_markets <- function(similarity_matrix,
                                treatment_sizes,
                                run_stochastic_process = FALSE) {
@@ -189,6 +204,15 @@ limit_test_markets <- function(similarity_matrix,
 #'         }
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' dates <- get_date_from_test_periods(lift, treatment_end_date = "2021-04-15")
+#' dates$treatment_start
+#' }
 get_date_from_test_periods <- function(GeoLift,
                                        treatment_end_date,
                                        post_treatment_periods = 0,
@@ -240,6 +264,10 @@ get_date_from_test_periods <- function(GeoLift,
 #' and total KPI (total).
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' head(AppendAgg(geo_pre, locs = c("chicago", "portland")))
 AppendAgg <- function(data, locs = NULL) {
   if (is.null(locs)) {
     aux <- data %>%
@@ -282,6 +310,10 @@ AppendAgg <- function(data, locs = NULL) {
 #' Correlation coefficient.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' CorrelationCoefficient(geo_pre, locs = c("chicago", "portland"))
 CorrelationCoefficient <- function(data, locs = c()) {
   data_aux <- AppendAgg(data, locs = locs)
   data_aux <- data_aux[data_aux$location %in% c("control_markets", "test_markets"), ] %>%
@@ -327,6 +359,12 @@ CorrelationCoefficient <- function(data, locs = c()) {
 #' Data frame with the locations and weights.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' weights <- GetWeights(data = geo_pre, locations = c("chicago", "portland"),
+#'   pretreatment_end_time = 90)
+#' head(weights[order(-weights$weight), ])
 GetWeights <- function(Y_id = "Y",
                        time_id = "time",
                        location_id = "location",
@@ -527,6 +565,10 @@ GetMultiCellWeights <- function(x,
 #' market in the first column, ordering them by their correlation factor.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' MarketCorrelations(geo_pre)[1:3, 1:4]
 MarketCorrelations <- function(data) {
   pivoted_data <- data %>%
     tidyr::pivot_wider(id_cols = time, names_from = location, values_from = Y) %>%

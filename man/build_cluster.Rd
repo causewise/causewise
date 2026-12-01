@@ -19,3 +19,10 @@ Cluster object that will parallelize operations.
 This function builds the cluster and imports the necessary packages
 to run causewise: causewise itself, dplyr and tidyr.
 }
+\examples{
+\dontrun{
+# Uses all but one of the machine's cores.
+cl <- build_cluster("sequential")
+parallel::stopCluster(cl)
+}
+}

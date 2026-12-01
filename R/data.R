@@ -15,6 +15,8 @@
 #'    \item{Y}{Number of conversions}
 #' }
 #'
+#' @examples
+#' head(GeoLift_PreTest)
 "GeoLift_PreTest"
 
 
@@ -32,6 +34,8 @@
 #'    \item{Y}{Number of conversions}
 #' }
 #'
+#' @examples
+#' head(GeoLift_Test)
 "GeoLift_Test"
 
 
@@ -50,4 +54,6 @@
 #'    \item{Y}{Number of conversions}
 #' }
 #'
+#' @examples
+#' head(GeoLift_Test_MultiCell)
 "GeoLift_Test_MultiCell"

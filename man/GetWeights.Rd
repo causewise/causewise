@@ -59,3 +59,10 @@ Data frame with the locations and weights.
 \code{GetWeights} returns the synthetic control weights as a data frame
 for a given test set-up.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+weights <- GetWeights(data = geo_pre, locations = c("chicago", "portland"),
+  pretreatment_end_time = 90)
+head(weights[order(-weights$weight), ])
+}
