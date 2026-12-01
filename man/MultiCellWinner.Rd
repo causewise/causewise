@@ -73,3 +73,17 @@ given Multi-Cell Market Selection. This method analyzes all pairwise comparisons
 determine how much larger the incremental ROAS (iROAS) must be for a cell to be
 declared the winner based on a statistical significance test.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+  effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+markets
+power <- MultiCellPower(markets, test_markets = list(cell_1 = 1, cell_2 = 1),
+  effect_size = c(0, 0.1, 0.2), ns = 100)
+MultiCellWinner(power, effect_size = 0.1, ROAS = c(1, 2), stat_test = "Positive")
+}
+}

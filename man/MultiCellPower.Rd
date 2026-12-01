@@ -94,3 +94,17 @@ MultiCellPower output message
 \code{MultiCellPower} performs a Power-Analysis for a given set of Market Selections
 obtained from \code{MultiCellMarketSelection}.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+  effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+markets
+power <- MultiCellPower(markets, test_markets = list(cell_1 = 1, cell_2 = 1),
+  effect_size = c(0, 0.1, 0.2), ns = 100)
+power
+}
+}

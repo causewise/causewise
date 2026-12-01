@@ -22,3 +22,8 @@ Correlation coefficient.
 
 Calculate correlations between input markets
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+CorrelationCoefficient(geo_pre, locs = c("chicago", "portland"))
+}

@@ -39,6 +39,10 @@
 #' A data frame for GeoLift inference and power calculations.
 #'
 #' @export
+#' @examples
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' head(geo_test)
 GeoDataRead <- function(data,
                         date_id = "date",
                         location_id = "location",
@@ -282,6 +286,12 @@ GeoDataRead <- function(data,
 #'        }
 #'
 #' @export
+#' @examples
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' SplitTreatmentEstimation(treatment_locations = c("chicago", "portland"),
+#'   data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+#'   model = "none")
 SplitTreatmentEstimation <- function(
     treatment_locations,
     data,
@@ -381,6 +391,15 @@ SplitTreatmentEstimation <- function(
 #'          \item{"l2_imbalance_df":}{ Ranking of treatment locations based on L2 imbalance for each iteration.}
 #'        }
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' replaced <- ReplaceTreatmentSplit(treatment_locations = c("chicago", "portland"),
+#'   data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+#'   model = "none")
+#' replaced$l2_imbalance_df
+#' }
 ReplaceTreatmentSplit <- function(
     treatment_locations,
     data,
@@ -458,7 +477,7 @@ ReplaceTreatmentSplit <- function(
     treatment_locations <- treatment_locations[treatment_locations != treatment_to_replace]
   }
 
-  geo_data <- geo_data %>% dplyr::select(-D)
+  geo_data <- geo_data %>% dplyr::select(-dplyr::any_of("D"))
   data <- rbind(geo_data, data_after_treatment)
 
   if (length(problematic_treatments) != 0) {
@@ -507,6 +526,13 @@ ReplaceTreatmentSplit <- function(
 #' A data frame with reduced control locations.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' trimmed <- TrimControls(geo_pre, max_controls = 10,
+#'   test_locations = c("chicago", "portland"))
+#' unique(trimmed$location)
 TrimControls <- function(data,
                          Y_id = "Y",
                          time_id = "time",

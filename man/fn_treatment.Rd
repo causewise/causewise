@@ -27,3 +27,9 @@ Data frame with the additional treatment variable (D).
 \code{fn_treatment} generates the treatment variable D, where
 D = 1 for test locations in the test period and D = 0 otherwise.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+tail(fn_treatment(geo_pre, locations = "chicago", treatment_start_time = 81,
+  treatment_end_time = 90))
+}

@@ -120,3 +120,12 @@ and still under active development.
 \code{GeoLiftPowerFinder} provides power calculations for unknown
 test markets, number of test locations, and test duration.
 }
+\examples{
+\donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+GeoLiftPowerFinder(geo_pre, treatment_periods = 10, N = 2,
+  effect_size = c(0, 0.1, 0.2), top_results = 3, parallel = FALSE)
+}
+}

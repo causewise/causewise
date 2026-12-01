@@ -93,3 +93,12 @@ A dataframe that holds the accumulated lift effect throughout the entire treatme
 
 This method will calculate the cumulative lift with each passing day.
 }
+\examples{
+\donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+cumulative <- cumulative_lift(geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 95, grid_size = 20, ns = 100)
+tail(cumulative)
+}
+}

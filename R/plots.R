@@ -53,6 +53,11 @@ spread_labels <- function(y, min_gap) {
 #' A plot of each location's time series.
 #'
 #' @export
+#' @examples
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' GeoPlot(geo_test, Y_id = "Y", time_id = "time", location_id = "location",
+#'   treatment_start = 91)
 GeoPlot <- function(data,
                     Y_id = "Y",
                     time_id = "time",
@@ -234,6 +239,15 @@ plot.GeoLiftPower <- function(x,
 #'
 #' @export
 #' @importFrom graphics plot
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' plot(lift, type = "Lift")
+#' plot(lift, type = "ATT")
+#' }
 plot.GeoLift <- function(x,
                          type = "Lift",
                          treatment_end_date = NULL,
@@ -304,6 +318,14 @@ plot.GeoLift <- function(x,
 #' Aggregate Lift plot.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' Lift.plot(lift, title = "Lift in Chicago and Portland")
+#' }
 Lift.plot <- function(GeoLift,
                       treatment_end_date = NULL,
                       frequency = "daily",
@@ -449,6 +471,14 @@ Lift.plot <- function(GeoLift,
 #' Daily Incremental or ATT plot.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' absolute_value.plot(lift, plot_type = "ATT")
+#' }
 absolute_value.plot <- function(GeoLift,
                                 plot_type = "ATT",
                                 treatment_end_date = NULL,
@@ -614,6 +644,13 @@ absolute_value.plot <- function(GeoLift,
 #' A ggplot object that shows the accumulated lift per time period.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' cumulative_value.plot(geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 95, grid_size = 20, ns = 100)
+#' }
 cumulative_value.plot <- function(data,
                                   locations,
                                   treatment_start_time,
@@ -845,6 +882,10 @@ plot.GeoLiftMarketSelection <- function(x,
 #' all control markets.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' plotCorrels(geo_pre, locs = c("chicago", "portland"))
 plotCorrels <- function(data,
                         locs = c(),
                         scaled = TRUE,

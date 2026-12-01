@@ -32,3 +32,7 @@ Statistical function being used to sum ATT effects over all treatment periods.
 \code{type_of_test} returns stat_func being used for GeoLiftPower;
 GeoLiftPowerFinder & GeoLift.
 }
+\examples{
+stat_func <- type_of_test(side_of_test = "one_sided", alternative_hypothesis = "positive")
+stat_func(c(-1, 2, 3))
+}

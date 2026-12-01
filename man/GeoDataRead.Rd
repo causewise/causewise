@@ -54,3 +54,8 @@ the data by time and location. It is important to have data for each
 location and time-period and avoid special characters in the names of
 the geographical units.
 }
+\examples{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+head(geo_test)
+}

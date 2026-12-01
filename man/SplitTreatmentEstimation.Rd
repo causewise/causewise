@@ -69,3 +69,10 @@ Dataframe with L2 imbalance ranking and these columns:
 \code{SplitTreatmentEstimation} fits a control group to each location within a
 Treatment group and calculates their imbalance metrics.
 }
+\examples{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+SplitTreatmentEstimation(treatment_locations = c("chicago", "portland"),
+  data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+  model = "none")
+}

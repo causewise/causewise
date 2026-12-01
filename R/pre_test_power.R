@@ -34,6 +34,11 @@
 #' column.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' best_controls <- MarketSelection(geo_pre)
+#' best_controls[1:3, 1:4]
 MarketSelection <- function(data,
                             location_id = "location",
                             time_id = "time",
@@ -120,6 +125,10 @@ MarketSelection <- function(data,
 #' Each row represents a different treatment.
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' head(stochastic_market_selector(2, MarketSelection(geo_pre)))
 stochastic_market_selector <- function(treatment_size,
                                        similarity_matrix,
                                        run_stochastic_process = FALSE) {
@@ -178,6 +187,9 @@ stochastic_market_selector <- function(treatment_size,
 #' Statistical function being used to sum ATT effects over all treatment periods.
 #'
 #' @export
+#' @examples
+#' stat_func <- type_of_test(side_of_test = "one_sided", alternative_hypothesis = "positive")
+#' stat_func(c(-1, 2, 3))
 type_of_test <- function(side_of_test = "two_sided", alternative_hypothesis = NULL) {
   if (side_of_test == "two_sided") {
     stat_func <- function(x) sum(abs(x))
@@ -249,6 +261,14 @@ type_of_test <- function(side_of_test = "two_sided", alternative_hypothesis = NU
 #'         }
 #'
 #' @export
+#' @examples
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' res <- pvalueCalc(geo_pre, sim = 1, max_time = 90, tp = 10, es = 0.1,
+#'   locations = list("chicago", "portland"), cpic = 7.5, X = c(),
+#'   stat_func = type_of_test("one_sided", "positive"), conformal_type = "iid", ns = 100)
+#' res$pvalue
 pvalueCalc <- function(data,
                        sim,
                        max_time,
@@ -260,10 +280,13 @@ pvalueCalc <- function(data,
                        type = "pValue",
                        normalize = FALSE,
                        fixed_effects = FALSE,
-                       stat_func = stat_func,
+                       stat_func = NULL,
                        model = "none",
-                       conformal_type = conformal_type,
-                       ns = ns) {
+                       conformal_type = "iid",
+                       ns = 1000) {
+  if (is.null(stat_func)) {
+    stat_func <- type_of_test(side_of_test = "two_sided")
+  }
   treatment_start_time <- max_time - tp - sim + 2
   treatment_end_time <- treatment_start_time + tp - 1
   pre_test_duration <- treatment_start_time - 1
@@ -486,13 +509,22 @@ check_simulation_model <- function(model) {
 #'         }
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' run_simulations(geo_pre, treatment_combinations = matrix(c("chicago", "portland"), nrow = 1),
+#'   treatment_durations = 10, effect_sizes = c(0, 0.1), conformal_type = "iid",
+#'   ns = 100, parallel = FALSE)
+#' }
 run_simulations <- function(data,
                             treatment_combinations,
                             treatment_durations,
                             effect_sizes = 0,
                             side_of_test = "two_sided",
-                            conformal_type = conformal_type,
-                            ns = ns,
+                            conformal_type = "iid",
+                            ns = 1000,
                             lookback_window = 1,
                             parallel = TRUE,
                             ProgressBar = FALSE,
@@ -680,6 +712,14 @@ run_simulations <- function(data,
 #' average power.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' GeoLiftPowerFinder(geo_pre, treatment_periods = 10, N = 2,
+#'   effect_size = c(0, 0.1, 0.2), top_results = 3, parallel = FALSE)
+#' }
 GeoLiftPowerFinder <- function(data,
                                treatment_periods,
                                N = 1,
@@ -986,6 +1026,14 @@ GeoLiftPowerFinder <- function(data,
 #' average power.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' GeoLiftPower.search(geo_pre, treatment_periods = 10, N = 2, top_results = 3,
+#'   parallel = FALSE)
+#' }
 GeoLiftPower.search <- function(data,
                                 treatment_periods,
                                 N = 1,
@@ -1220,6 +1268,14 @@ GeoLiftPower.search <- function(data,
 #' Table of average power by number of locations.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' NumberLocations(geo_pre, number_locations = c(2, 4), treatment_periods = 10,
+#'   n_sim = 5, plot = FALSE, parallel = FALSE)
+#' }
 NumberLocations <- function(data,
                             number_locations = c(),
                             treatment_periods,
@@ -1488,6 +1544,16 @@ NumberLocations <- function(data,
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' power <- GeoLiftPower(geo_pre, locations = c("chicago", "portland"),
+#'   effect_size = seq(0, 0.2, 0.05), treatment_periods = 10, cpic = 7.5,
+#'   side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#' plot(power, smoothed_values = FALSE)
+#' }
 GeoLiftPower <- function(data,
                          locations,
                          effect_size = seq(0, 1, 0.05),
@@ -1667,6 +1733,17 @@ GeoLiftPower <- function(data,
 #'
 #' @order 1
 #' @export
+#' @examples
+#' \donttest{
+#' geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' set.seed(1)
+#' markets <- GeoLiftMarketSelection(data = geo_pre, treatment_periods = 10, N = 2,
+#'   effect_size = c(0, 0.1, 0.2), include_markets = "chicago", cpic = 7.5,
+#'   alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#' markets
+#' plot(markets, market_ID = 1)
+#' }
 GeoLiftMarketSelection <- function(data,
                                    treatment_periods,
                                    N = c(),

@@ -43,3 +43,9 @@ column.
 \code{MarketSelection} helps calculate the best markets based
 on Dynamic Time Warping between the locations' time-series.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+best_controls <- MarketSelection(geo_pre)
+best_controls[1:3, 1:4]
+}

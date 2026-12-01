@@ -45,6 +45,12 @@
 #'          \item{"treatment_locations":}{ Treatment locations being used in lower case.}
 #'          }
 #' @export
+#' @examples
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' fit <- ASCMExecution(data = geo_test, treatment_locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' fit$augsynth_model$scaled_l2_imbalance
 ASCMExecution <- function(
     data,
     treatment_locations,
@@ -185,6 +191,13 @@ ASCMExecution <- function(
 #'
 #' @order 1
 #' @export
+#' @examples
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105, ns = 100)
+#' lift
+#' summary(lift)
 GeoLift <- function(Y_id = "Y",
                     time_id = "time",
                     location_id = "location",
@@ -497,6 +510,14 @@ print.GeoLift <- function(x, ...) {
 #' A dataframe that holds the accumulated lift effect throughout the entire treatment period.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' cumulative <- cumulative_lift(geo_test, locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 95, grid_size = 20, ns = 100)
+#' tail(cumulative)
+#' }
 cumulative_lift <- function(data,
                             locations,
                             treatment_start_time,
@@ -726,6 +747,16 @@ print.summary.GeoLift <- function(x, ...) {
 #' @return List the Confidence Interval for the specified alpha.
 #'
 #' @export
+#' @examples
+#' \donttest{
+#' geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+#'   Y_id = "Y", format = "yyyy-mm-dd")
+#' fit <- ASCMExecution(data = geo_test, treatment_locations = c("chicago", "portland"),
+#'   treatment_start_time = 91, treatment_end_time = 105)
+#' ConfIntervals(fit$augsynth_model, treatment_start_time = 91, treatment_end_time = 105,
+#'   alpha = 0.1, stat_func = type_of_test("two_sided"), method = "conformal",
+#'   grid_size = 20, conformal_type = "iid", ns = 100)
+#' }
 ConfIntervals <- function(augsynth,
                           treatment_start_time,
                           treatment_end_time,

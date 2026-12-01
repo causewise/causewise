@@ -68,3 +68,13 @@ control, given the L2 imbalance that each individual treatment has. Then
 re-estimates the remaining treatment locations using the replaced treatment as
 part of the control donor pool.
 }
+\examples{
+\donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+replaced <- ReplaceTreatmentSplit(treatment_locations = c("chicago", "portland"),
+  data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+  model = "none")
+replaced$l2_imbalance_df
+}
+}

@@ -16,10 +16,10 @@ pvalueCalc(
   type = "pValue",
   normalize = FALSE,
   fixed_effects = FALSE,
-  stat_func = stat_func,
+  stat_func = NULL,
   model = "none",
-  conformal_type = conformal_type,
-  ns = ns
+  conformal_type = "iid",
+  ns = 1000
 )
 }
 \arguments{
@@ -81,4 +81,13 @@ List that contains:
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#stable}{\figure{lifecycle-stable.svg}{options: alt='[Stable]'}}}{\strong{[Stable]}}
 
 \code{pvalueCalc} calculates the p-value for a GeoLift object.
+}
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+res <- pvalueCalc(geo_pre, sim = 1, max_time = 90, tp = 10, es = 0.1,
+  locations = list("chicago", "portland"), cpic = 7.5, X = c(),
+  stat_func = type_of_test("one_sided", "positive"), conformal_type = "iid", ns = 100)
+res$pvalue
 }

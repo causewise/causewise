@@ -22,4 +22,7 @@ pre-intervention days followed by a 15-day campaign on two cells: Cell 1 chicago
 This dataset provides information to run a Multi-Cell GeoLift test for the
 two cells that received an intervention.
 }
+\examples{
+head(GeoLift_Test_MultiCell)
+}
 \keyword{datasets}

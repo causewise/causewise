@@ -38,3 +38,8 @@ the total amount of locations available while running a random
 assignment of locations. If this is the case, it will cap the
 treatment sizes at half the total amount of locations.
 }
+\examples{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+limit_test_markets(MarketSelection(geo_pre), treatment_sizes = c(2, 3, 50))
+}

@@ -6,10 +6,6 @@ output:
   md_document:
     variant: gfm
   pdf_document: default
-vignette: >
-  %\VignetteIndexEntry{Confidence_Interval_Explanation}
-  %\VignetteEncoding{UTF-8}
-  %\VignetteEngine{knitr::rmarkdown}
 ---
 
 ```{r, include = FALSE}
