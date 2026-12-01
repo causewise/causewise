@@ -17,12 +17,16 @@ GeoLift performs inference for a geo-test."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -372,6 +376,87 @@ weekly or daily. Defaults to daily.</p></dd>
 
 </dl></div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">geo_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_Test</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">lift</span> <span class="op">&lt;-</span> <span class="fu">GeoLift</span><span class="op">(</span>Y_id <span class="op">=</span> <span class="st">"Y"</span>, data <span class="op">=</span> <span class="va">geo_test</span>, locations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"chicago"</span>, <span class="st">"portland"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  treatment_start_time <span class="op">=</span> <span class="fl">91</span>, treatment_end_time <span class="op">=</span> <span class="fl">105</span>, ns <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">lift</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> GeoLift Output</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Test results for 15 treatment periods, from time-stamp 91 to 105 for test markets:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 1 CHICAGO</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> 2 PORTLAND</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> #####     Test Statistics    #####</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Percent Lift: 5.4%</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Incremental Y: 4667</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Average Estimated Treatment Effect (ATT): 155.556</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> There is a 1% chance of observing an effect this large or larger assuming treatment effect is zero.</span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary</a></span><span class="op">(</span><span class="va">lift</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> GeoLift Results Summary</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> #####     Test Statistics    #####</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Average ATT: 155.556</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Percent Lift: 5.4%</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Incremental Y: 4667</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * P-value: 0.01</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> #####   Balance Statistics   #####</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * L2 Imbalance: 909.489</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Scaled L2 Imbalance: 0.1636</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Percent improvement from naive model: 83.64%</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Average Estimated Bias: NA</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> #####     Model Weights      #####</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> ##################################</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Prognostic Function: NONE</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> * Model Weights:</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * cincinnati: 0.2272</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * miami: 0.2028</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * baton rouge: 0.1335</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * minneapolis: 0.09</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * dallas: 0.0739</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * nashville: 0.0685</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * honolulu: 0.0673</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * austin: 0.0465</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * san diego: 0.0451</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * reno: 0.0306</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * san antonio: 0.0054</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * new york: 0.0046</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span>  * houston: 0.0046</span>
+<span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">geo_test</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_Test</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">lift</span> <span class="op">&lt;-</span> <span class="fu">GeoLift</span><span class="op">(</span>Y_id <span class="op">=</span> <span class="st">"Y"</span>, data <span class="op">=</span> <span class="va">geo_test</span>, locations <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"chicago"</span>, <span class="st">"portland"</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  treatment_start_time <span class="op">=</span> <span class="fl">91</span>, treatment_end_time <span class="op">=</span> <span class="fl">105</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">lift</span>, type <span class="op">=</span> <span class="st">"Lift"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> You can include dates in your chart if you supply the end date of the treatment. Just specify the treatment_end_date parameter.</span>
+<span class="r-plt img"><img src="GeoLift-1.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">lift</span>, type <span class="op">=</span> <span class="st">"ATT"</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> You can include dates in your chart if you supply the end date of the treatment. Just specify the treatment_end_date parameter.</span>
+<span class="r-plt img"><img src="GeoLift-2.png" alt="" width="700" height="433"></span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

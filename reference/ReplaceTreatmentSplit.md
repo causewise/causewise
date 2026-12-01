@@ -103,3 +103,24 @@ list that contains:
 
   Ranking of treatment locations based on L2 imbalance for each
   iteration.
+
+## Examples
+
+``` r
+# \donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+replaced <- ReplaceTreatmentSplit(treatment_locations = c("chicago", "portland"),
+  data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+  model = "none")
+replaced$l2_imbalance_df
+#>   treatment_location l2_imbalance l2_imbalance_to_y_hat scaled_l2_imbalance
+#> 1            chicago     1138.713           0.004335891           0.2420779
+#> 2           portland     1406.099           0.005262163           0.2131132
+#> 3           portland     1406.099           0.005262163           0.2168054
+#>   treatment_group_size model
+#> 1                    2  none
+#> 2                    2  none
+#> 3                    1  none
+# }
+```

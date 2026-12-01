@@ -13,8 +13,8 @@ run_simulations(
   treatment_durations,
   effect_sizes = 0,
   side_of_test = "two_sided",
-  conformal_type = conformal_type,
-  ns = ns,
+  conformal_type = "iid",
+  ns = 1000,
   lookback_window = 1,
   parallel = TRUE,
   ProgressBar = FALSE,
@@ -172,3 +172,22 @@ DataFrame that contains:
 - "detected_lift"::
 
   Detected % Lift by GeoLift for an effect size
+
+## Examples
+
+``` r
+# \donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+run_simulations(geo_pre, treatment_combinations = matrix(c("chicago", "portland"), nrow = 1),
+  treatment_durations = 10, effect_sizes = c(0, 0.1), conformal_type = "iid",
+  ns = 100, parallel = FALSE)
+#>            location pvalue duration EffectSize treatment_start Investment cpic
+#> 1 chicago, portland   0.57       10        0.0              81          0    0
+#> 2 chicago, portland   0.00       10        0.1              81          0    0
+#>   ScaledL2Imbalance att_estimator detected_lift
+#> 1          0.168231      9.965087   0.003436492
+#> 2          0.168231    300.940087   0.103780141
+# }
+```

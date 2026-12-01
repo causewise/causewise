@@ -89,3 +89,20 @@ GetWeights(
 ## Value
 
 Data frame with the locations and weights.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+weights <- GetWeights(data = geo_pre, locations = c("chicago", "portland"),
+  pretreatment_end_time = 90)
+head(weights[order(-weights$weight), ])
+#>       location     weight
+#> 6   cincinnati 0.22717823
+#> 20       miami 0.20276981
+#> 4  baton rouge 0.13353723
+#> 22 minneapolis 0.08997993
+#> 9       dallas 0.07392303
+#> 23   nashville 0.06853182
+```

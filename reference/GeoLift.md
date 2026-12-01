@@ -380,3 +380,85 @@ GeoLift summary object that contains:
 - "upper"::
 
   Upper Bound Confidence Interval.
+
+## Examples
+
+``` r
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105, ns = 100)
+lift
+#> 
+#> GeoLift Output
+#> 
+#> Test results for 15 treatment periods, from time-stamp 91 to 105 for test markets:
+#> 1 CHICAGO
+#> 2 PORTLAND
+#> ##################################
+#> #####     Test Statistics    #####
+#> ##################################
+#> 
+#> Percent Lift: 5.4%
+#> 
+#> Incremental Y: 4667
+#> 
+#> Average Estimated Treatment Effect (ATT): 155.556
+#> 
+#> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
+#> 
+#> There is a 1% chance of observing an effect this large or larger assuming treatment effect is zero.
+summary(lift)
+#> 
+#> GeoLift Results Summary
+#> ##################################
+#> #####     Test Statistics    #####
+#> ##################################
+#> 
+#> * Average ATT: 155.556
+#> * Percent Lift: 5.4%
+#> * Incremental Y: 4667
+#> * P-value: 0.01
+#> 
+#> ##################################
+#> #####   Balance Statistics   #####
+#> ##################################
+#> 
+#> * L2 Imbalance: 909.489
+#> * Scaled L2 Imbalance: 0.1636
+#> * Percent improvement from naive model: 83.64%
+#> * Average Estimated Bias: NA
+#> 
+#> ##################################
+#> #####     Model Weights      #####
+#> ##################################
+#> 
+#> * Prognostic Function: NONE
+#> 
+#> * Model Weights:
+#>  * cincinnati: 0.2272
+#>  * miami: 0.2028
+#>  * baton rouge: 0.1335
+#>  * minneapolis: 0.09
+#>  * dallas: 0.0739
+#>  * nashville: 0.0685
+#>  * honolulu: 0.0673
+#>  * austin: 0.0465
+#>  * san diego: 0.0451
+#>  * reno: 0.0306
+#>  * san antonio: 0.0054
+#>  * new york: 0.0046
+#>  * houston: 0.0046
+# \donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105)
+plot(lift, type = "Lift")
+#> You can include dates in your chart if you supply the end date of the treatment. Just specify the treatment_end_date parameter.
+
+plot(lift, type = "ATT")
+#> You can include dates in your chart if you supply the end date of the treatment. Just specify the treatment_end_date parameter.
+
+# }
+```

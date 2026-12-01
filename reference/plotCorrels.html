@@ -21,12 +21,16 @@ test markets and the aggregation of all locations (total)."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -91,6 +95,14 @@ on this metric while dtw = 0 (default) relies on correlations only.</p></dd>
 all control markets.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">geo_pre</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_PreTest</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">plotCorrels</span><span class="op">(</span><span class="va">geo_pre</span>, locs <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"chicago"</span>, <span class="st">"portland"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-plt img"><img src="plotCorrels-1.png" alt="" width="700" height="433"></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

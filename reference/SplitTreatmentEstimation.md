@@ -111,3 +111,19 @@ Dataframe with L2 imbalance ranking and these columns:
 - "model"::
 
   Outcome model being used for Augmented Synthetic Control.
+
+## Examples
+
+``` r
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+SplitTreatmentEstimation(treatment_locations = c("chicago", "portland"),
+  data = geo_test, treatment_start_time = 91, treatment_end_time = 105,
+  model = "none")
+#>   treatment_location l2_imbalance l2_imbalance_to_y_hat scaled_l2_imbalance
+#> 1            chicago     1138.713           0.004335891           0.2420779
+#> 2           portland     1406.099           0.005262163           0.2131132
+#>   treatment_group_size model
+#> 1                    2  none
+#> 2                    2  none
+```

@@ -26,3 +26,12 @@ CorrelationCoefficient(data, locs = c())
 ## Value
 
 Correlation coefficient.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+CorrelationCoefficient(geo_pre, locs = c("chicago", "portland"))
+#> [1] 0.9321104
+```

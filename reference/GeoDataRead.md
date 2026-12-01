@@ -70,3 +70,18 @@ GeoDataRead(
 ## Value
 
 A data frame for GeoLift inference and power calculations.
+
+## Examples
+
+``` r
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+head(geo_test)
+#>   location time    Y
+#> 1  atlanta    1 3384
+#> 2  atlanta    2 3904
+#> 3  atlanta    3 5734
+#> 4  atlanta    4 4311
+#> 5  atlanta    5 3686
+#> 6  atlanta    6 3374
+```

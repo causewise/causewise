@@ -264,3 +264,70 @@ plot(
 - "Winner"::
 
   List of winner locations for the total comparison (if any).
+
+## Examples
+
+``` r
+# \donttest{
+geo_mc <- GeoDataRead(GeoLift_Test_MultiCell, date_id = "date",
+  location_id = "location", Y_id = "Y", format = "yyyy-mm-dd")
+cells <- list(cell_1 = list("chicago", "cincinnati"),
+  cell_2 = list("honolulu", "indianapolis"))
+results <- GeoLiftMultiCell(data = geo_mc, locations = cells,
+  treatment_start_time = 91, treatment_end_time = 105, grid_size = 20, ns = 100)
+#> Conformal method of Confidence Interval calculation unsuccessful. Changing Confidence Interval calculation method to jackknife+.
+#> 
+#> ##################################
+#> ##### Pairwise  Comparisons #####
+#> ##################################
+#>                Cell_A  Lower_A  Upper_A                 Cell_B  Lower_B
+#> 1 chicago, cincinnati 12359.49 27804.36 honolulu, indianapolis 12840.66
+#>    Upper_B Winner
+#> 1 12840.66   <NA>
+results
+#> ##################################
+#> #####     Cell 1 Results    #####
+#> ##################################
+#> Test results for 15 treatment periods, from time-stamp 91 to 105 for test markets:
+#> 1 CHICAGO
+#> 2 CINCINNATI
+#> ##################################
+#> #####     Test Statistics    #####
+#> ##################################
+#> 
+#> Percent Lift: 22.8%
+#> 
+#> p-value: 0
+#> 
+#> Incremental Y: 20201
+#> 
+#> Average Estimated Treatment Effect (ATT): 673.378
+#> 
+#> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
+#> 
+#> There is a 0% chance of observing an effect this large or larger assuming treatment effect is zero.
+#> 
+#> ##################################
+#> #####     Cell 2 Results    #####
+#> ##################################
+#> Test results for 15 treatment periods, from time-stamp 91 to 105 for test markets:
+#> 1 HONOLULU
+#> 2 INDIANAPOLIS
+#> ##################################
+#> #####     Test Statistics    #####
+#> ##################################
+#> 
+#> Percent Lift: 7.5%
+#> 
+#> p-value: 0
+#> 
+#> Incremental Y: 6846
+#> 
+#> Average Estimated Treatment Effect (ATT): 228.205
+#> 
+#> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
+#> 
+#> There is a 0% chance of observing an effect this large or larger assuming treatment effect is zero.
+#> 
+# }
+```

@@ -74,3 +74,19 @@ ConfIntervals(
 ## Value
 
 List the Confidence Interval for the specified alpha.
+
+## Examples
+
+``` r
+# \donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+fit <- ASCMExecution(data = geo_test, treatment_locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105)
+ConfIntervals(fit$augsynth_model, treatment_start_time = 91, treatment_end_time = 105,
+  alpha = 0.1, stat_func = type_of_test("two_sided"), method = "conformal",
+  grid_size = 20, conformal_type = "iid", ns = 100)
+#> Conformal method of Confidence Interval calculation unsuccessful. Changing Confidence Interval calculation method to jackknife+.
+#> [1] -81.69127 378.33090
+# }
+```

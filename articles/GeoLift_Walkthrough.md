@@ -41,8 +41,8 @@ makes it transparent and fully reproducible!
 ### Installation
 
 You can install `GeoLift` from our [GitHub
-repository](https://github.com/facebookincubator/GeoLift/) using the
-`remotes` package.
+repository](https://github.com/causewise/causewise) using the `remotes`
+package.
 
 ``` r
 

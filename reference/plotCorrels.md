@@ -44,3 +44,11 @@ plotCorrels(data, locs = c(), scaled = TRUE, KPI_id = "", dtw = 0)
 
 A plot of the historical values of the test market and the aggregation
 of all control markets.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+plotCorrels(geo_pre, locs = c("chicago", "portland"))
+```

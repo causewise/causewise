@@ -152,3 +152,31 @@ cumulative_lift(
 
 A dataframe that holds the accumulated lift effect throughout the entire
 treatment period.
+
+## Examples
+
+``` r
+# \donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+cumulative <- cumulative_lift(geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 95, grid_size = 20, ns = 100)
+#> Starting to run iterations of GeoLift to capture cumulative effect.
+#> Currently missing 0 iterations.
+tail(cumulative)
+#>    Time       att     att_lb    att_ub incremental incremental_lb
+#> 90   90   0.00000    0.00000   0.00000      0.0000         0.0000
+#> 91   91   0.00000    0.00000   0.00000      0.0000         0.0000
+#> 92   92  21.99930 -119.40309 163.40169     87.9972      -477.6123
+#> 93   93 -17.32454 -162.18327 127.53419   -103.9473      -973.0996
+#> 94   94 -67.64450 -110.31661  60.37183   -541.1560      -882.5329
+#> 95   95 -41.81276  -80.95606 153.90370   -418.1276      -809.5606
+#>    incremental_ub
+#> 90         0.0000
+#> 91         0.0000
+#> 92       653.6067
+#> 93       765.2051
+#> 94       482.9746
+#> 95      1539.0370
+# }
+```

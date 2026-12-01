@@ -2,9 +2,12 @@ pandoc: 3.8.3
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
-  Confidence_Interval_Explanation: Confidence_Interval_Explanation.html
-  GeoLift_Walkthrough: GeoLift_Walkthrough.html
-last_built: 2026-12-01T00:00Z
+  causewise: causewise.html
+  articles/Confidence_Interval_Explanation: Confidence_Interval_Explanation.html
+  articles/GeoLift_MultiCell_Walkthrough: GeoLift_MultiCell_Walkthrough.html
+  articles/GeoLift_Walkthrough: GeoLift_Walkthrough.html
+  articles/Incorporating_CommutingZones: Incorporating_CommutingZones.html
+last_built: 2026-12-01T00:24Z
 urls:
   reference: https://causewise.dev/reference
   article: https://causewise.dev/articles

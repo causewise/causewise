@@ -250,3 +250,19 @@ GeoLiftPower object that contains:
 - "ScaledL2Imbalance"::
 
   Scaled L2 Imbalance metric
+
+## Examples
+
+``` r
+# \donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+power <- GeoLiftPower(geo_pre, locations = c("chicago", "portland"),
+  effect_size = seq(0, 0.2, 0.05), treatment_periods = 10, cpic = 7.5,
+  side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#> Calculating Power for the following treatment group: chicago; portland.
+plot(power, smoothed_values = FALSE)
+
+# }
+```

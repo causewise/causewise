@@ -54,3 +54,16 @@ MarketSelection(
 
 Matrix of the best markets. The second to last columns show the best to
 worst market matches for the location in the first column.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+best_controls <- MarketSelection(geo_pre)
+best_controls[1:3, 1:4]
+#>      [,1]        [,2]           [,3]            [,4]         
+#> [1,] "atlanta"   "chicago"      "las vegas"     "cleveland"  
+#> [2,] "austin"    "oakland"      "oklahoma city" "kansas city"
+#> [3,] "baltimore" "philadelphia" "reno"          "chicago"    
+```

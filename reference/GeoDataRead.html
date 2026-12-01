@@ -27,12 +27,16 @@ the geographical units."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -123,6 +127,20 @@ each event's unix time.</p></dd>
     <p>A data frame for GeoLift inference and power calculations.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">geo_test</span> <span class="op">&lt;-</span> <span class="fu">GeoDataRead</span><span class="op">(</span><span class="va">GeoLift_Test</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">geo_test</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   location time    Y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  atlanta    1 3384</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  atlanta    2 3904</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  atlanta    3 5734</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  atlanta    4 4311</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5  atlanta    5 3686</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6  atlanta    6 3374</span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

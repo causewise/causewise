@@ -47,3 +47,11 @@ type_of_test(side_of_test = "two_sided", alternative_hypothesis = NULL)
 
 Statistical function being used to sum ATT effects over all treatment
 periods.
+
+## Examples
+
+``` r
+stat_func <- type_of_test(side_of_test = "one_sided", alternative_hypothesis = "positive")
+stat_func(c(-1, 2, 3))
+#> [1] 4
+```

@@ -35,3 +35,19 @@ fn_treatment(df, locations, treatment_start_time, treatment_end_time)
 ## Value
 
 Data frame with the additional treatment variable (D).
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+tail(fn_treatment(geo_pre, locations = "chicago", treatment_start_time = 81,
+  treatment_end_time = 90))
+#>        location time    Y D
+#> 3595 washington   85 2258 0
+#> 3596 washington   86 3037 0
+#> 3597 washington   87 4453 0
+#> 3598 washington   88 3923 0
+#> 3599 washington   89 2144 0
+#> 3600 washington   90 1996 0
+```

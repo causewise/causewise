@@ -149,3 +149,37 @@ NumberLocations(
 ## Value
 
 Table of average power by number of locations.
+
+## Examples
+
+``` r
+# \donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+NumberLocations(geo_pre, number_locations = c(2, 4), treatment_periods = 10,
+  n_sim = 5, plot = FALSE, parallel = FALSE)
+#>                                      locations pvalue n treatment_start
+#> 1                             detroit, orlando  0.624 2              81
+#> 2                        houston, philadelphia  0.530 2              81
+#> 3                              phoenix, dallas  0.295 2              81
+#> 4                            detroit, new york  0.286 2              81
+#> 5                             memphis, detroit  0.423 2              81
+#> 6     austin, memphis, saint paul, minneapolis  0.666 4              81
+#> 7       miami, new york, oklahoma city, boston  0.597 4              81
+#> 8   phoenix, new orleans, cincinnati, new york  0.516 4              81
+#> 9  milwaukee, oakland, detroit, salt lake city  0.101 4              81
+#> 10      denver, baltimore, cincinnati, orlando  0.972 4              81
+#>    ScaledL2Imbalance
+#> 1          0.2599079
+#> 2          0.5911624
+#> 3          0.5085435
+#> 4          0.2443502
+#> 5          0.4750140
+#> 6          0.2664109
+#> 7          0.5204893
+#> 8          0.3701221
+#> 9          0.2951861
+#> 10         0.1892916
+# }
+```

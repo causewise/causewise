@@ -113,3 +113,36 @@ A list with two objects:
 
   The complete data frame of all simulations for all pairwise
   comparisons.
+
+## Examples
+
+``` r
+# \donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- MultiCellMarketSelection(data = geo_pre, k = 2, top_choices = 3, N = 2,
+  effect_size = c(0, 0.1, 0.2), treatment_periods = 10, cpic = c(7, 7.5),
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+markets
+#>   cell ID               location duration EffectSize AvgScaledL2Imbalance
+#> 1    1  1 honolulu, indianapolis       10        0.1            0.3083715
+#> 2    2  1  detroit, jacksonville       10        0.1            0.3240558
+#> 3    1  2        denver, memphis       10        0.1            0.6659785
+#> 4    2  2   nashville, san diego       10        0.1            0.4341552
+#> 5    1  3    memphis, washington       10        0.1            0.4849799
+#> 6    2  3  las vegas, saint paul       10        0.1            0.7694359
+#>   abs_lift_in_zero Investment ProportionTotal_Y   Holdout rank
+#> 1            0.001   42224.70        0.03307948 0.9669205    1
+#> 2            0.002   40002.00        0.02940561 0.9705944    1
+#> 3            0.002   53951.10        0.04433701 0.9556630    2
+#> 4            0.003   51087.75        0.03891756 0.9610824    2
+#> 5            0.005   48582.10        0.03939854 0.9606015    3
+#> 6            0.007   60643.50        0.04571975 0.9542802    3
+power <- MultiCellPower(markets, test_markets = list(cell_1 = 1, cell_2 = 1),
+  effect_size = c(0, 0.1, 0.2), ns = 100)
+MultiCellWinner(power, effect_size = 0.1, ROAS = c(1, 2), stat_test = "Positive")
+#> No Winners were found. Please change the locations, baseline effect_size, or ROAS sequence to find a Winner.
+#> No Winners were found. Please change the locations, baseline effect_size, or ROAS sequence to find a Winner.
+# }
+```

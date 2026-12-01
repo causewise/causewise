@@ -42,3 +42,12 @@ limit_test_markets(
 
 Returns the limited number of treatment sizes if required. If the
 condition is not met, it returns the original treatment sizes.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+limit_test_markets(MarketSelection(geo_pre), treatment_sizes = c(2, 3, 50))
+#> [1]  2  3 50
+```

@@ -296,3 +296,90 @@ A list with three Data Frames.
 
   List of parameters to plot the results. Includes the data set, model,
   fixed-effects, and CPIC parameters.
+
+## Examples
+
+``` r
+# \donttest{
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+markets <- GeoLiftMarketSelection(data = geo_pre, treatment_periods = 10, N = 2,
+  effect_size = c(0, 0.1, 0.2), include_markets = "chicago", cpic = 7.5,
+  alpha = 0.1, side_of_test = "one_sided", parallel = FALSE, ns = 100)
+#> Calculating which the best treatment groups are.
+#> 
+#> Deterministic setup with 2 locations in treatment.
+#>   ID            location duration EffectSize Power AvgScaledL2Imbalance
+#> 1  1   chicago, portland       10        0.1     1            0.1682310
+#> 2  2    atlanta, chicago       10        0.1     1            0.4547538
+#> 3  3 chicago, cincinnati       10        0.1     1            0.1806790
+#>   Investment   AvgATT Average_MDE ProportionTotal_Y abs_lift_in_zero   Holdout
+#> 1   43646.25 300.9401  0.10378014        0.03306537            0.004 0.9669346
+#> 2   54878.25 337.6209  0.09157597        0.04195217            0.008 0.9580478
+#> 3   44772.75 204.5031  0.06642229        0.03418832            0.034 0.9658117
+#>   rank
+#> 1    1
+#> 2    2
+#> 3    3
+markets
+#>   ID            location duration EffectSize Power AvgScaledL2Imbalance
+#> 1  1   chicago, portland       10        0.1     1            0.1682310
+#> 2  2    atlanta, chicago       10        0.1     1            0.4547538
+#> 3  3 chicago, cincinnati       10        0.1     1            0.1806790
+#>   Investment   AvgATT Average_MDE ProportionTotal_Y abs_lift_in_zero   Holdout
+#> 1   43646.25 300.9401  0.10378014        0.03306537            0.004 0.9669346
+#> 2   54878.25 337.6209  0.09157597        0.04195217            0.008 0.9580478
+#> 3   44772.75 204.5031  0.06642229        0.03418832            0.034 0.9658117
+#>   rank
+#> 1    1
+#> 2    2
+#> 3    3
+plot(markets, market_ID = 1)
+#> ##################################
+#> #####   GeoLift Simulation   #####
+#> ####  Simulating: 10% Lift  ####
+#> ##################################
+#> 
+#> GeoLift Results Summary
+#> ##################################
+#> #####     Test Statistics    #####
+#> ##################################
+#> 
+#> * Average ATT: 300.94
+#> * Percent Lift: 10.4%
+#> * Incremental Y: 6019
+#> * P-value: 0
+#> 
+#> ##################################
+#> #####   Balance Statistics   #####
+#> ##################################
+#> 
+#> * L2 Imbalance: 872.456
+#> * Scaled L2 Imbalance: 0.1682
+#> * Percent improvement from naive model: 83.18%
+#> * Average Estimated Bias: NA
+#> 
+#> ##################################
+#> #####     Model Weights      #####
+#> ##################################
+#> 
+#> * Prognostic Function: NONE
+#> 
+#> * Model Weights:
+#>  * cincinnati: 0.2377
+#>  * miami: 0.202
+#>  * baton rouge: 0.1551
+#>  * minneapolis: 0.0816
+#>  * nashville: 0.0699
+#>  * dallas: 0.0697
+#>  * honolulu: 0.0608
+#>  * san diego: 0.0372
+#>  * houston: 0.0246
+#>  * new york: 0.0219
+#>  * austin: 0.0193
+#>  * reno: 0.0127
+#>  * los angeles: 0.0075
+
+# }
+```

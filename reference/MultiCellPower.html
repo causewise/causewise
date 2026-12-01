@@ -19,12 +19,16 @@ obtained from MultiCellMarketSelection."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -171,6 +175,56 @@ default.</p></dd>
 </dl><p>MultiCellPower output message</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">geo_pre</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_PreTest</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">markets</span> <span class="op">&lt;-</span> <span class="fu"><a href="MultiCellMarketSelection.html">MultiCellMarketSelection</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">geo_pre</span>, k <span class="op">=</span> <span class="fl">2</span>, top_choices <span class="op">=</span> <span class="fl">3</span>, N <span class="op">=</span> <span class="fl">2</span>,</span></span>
+<span class="r-in"><span>  effect_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, treatment_periods <span class="op">=</span> <span class="fl">10</span>, cpic <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">7</span>, <span class="fl">7.5</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  alpha <span class="op">=</span> <span class="fl">0.1</span>, side_of_test <span class="op">=</span> <span class="st">"one_sided"</span>, parallel <span class="op">=</span> <span class="cn">FALSE</span>, ns <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">markets</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cell ID               location duration EffectSize AvgScaledL2Imbalance</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    1  1 honolulu, indianapolis       10        0.1            0.3083715</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    2  1  detroit, jacksonville       10        0.1            0.3240558</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    1  2        denver, memphis       10        0.1            0.6659785</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    2  2   nashville, san diego       10        0.1            0.4341552</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5    1  3    memphis, washington       10        0.1            0.4849799</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6    2  3  las vegas, saint paul       10        0.1            0.7694359</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   abs_lift_in_zero Investment ProportionTotal_Y   Holdout rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            0.001   42224.70        0.03307948 0.9669205    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2            0.002   40002.00        0.02940561 0.9705944    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3            0.002   53951.10        0.04433701 0.9556630    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4            0.003   51087.75        0.03891756 0.9610824    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5            0.005   48582.10        0.03939854 0.9606015    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6            0.007   60643.50        0.04571975 0.9542802    3</span>
+<span class="r-in"><span><span class="va">power</span> <span class="op">&lt;-</span> <span class="fu">MultiCellPower</span><span class="op">(</span><span class="va">markets</span>, test_markets <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>cell_1 <span class="op">=</span> <span class="fl">1</span>, cell_2 <span class="op">=</span> <span class="fl">1</span><span class="op">)</span>,</span></span>
+<span class="r-in"><span>  effect_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, ns <span class="op">=</span> <span class="fl">100</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="va">power</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $cell_1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                 location pvalue duration EffectSize treatment_start Investment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 honolulu, indianapolis   0.47       10        0.0              81        0.0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 honolulu, indianapolis   0.00       10        0.1              81    42224.7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 honolulu, indianapolis   0.00       10        0.2              81    84449.4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cpic ScaledL2Imbalance att_estimator detected_lift power</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1    7         0.3551662     -7.722972  -0.002554085     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2    7         0.3551662    293.882028   0.097190507     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3    7         0.3551662    595.487028   0.196935098     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> $cell_2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                location pvalue duration EffectSize treatment_start Investment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1 detroit, jacksonville   0.73       10        0.0              81          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2 detroit, jacksonville   0.00       10        0.1              81      40002</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3 detroit, jacksonville   0.00       10        0.2              81      80004</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   cpic ScaledL2Imbalance att_estimator detected_lift power</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1  7.5         0.2359467      46.15156    0.01761074     0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2  7.5         0.2359467     312.83156    0.11937181     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3  7.5         0.2359467     579.51156    0.22113289     1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

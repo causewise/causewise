@@ -41,3 +41,20 @@ stochastic_market_selector(
 
 Returns a matrix of sampled combinations of treatments. Each row
 represents a different treatment.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+head(stochastic_market_selector(2, MarketSelection(geo_pre)))
+#> 
+#> Deterministic setup with 2 locations in treatment.
+#>      [,1]          [,2]          
+#> [1,] "atlanta"     "chicago"     
+#> [2,] "austin"      "oakland"     
+#> [3,] "baltimore"   "philadelphia"
+#> [4,] "baton rouge" "portland"    
+#> [5,] "boston"      "new orleans" 
+#> [6,] "chicago"     "cincinnati"  
+```

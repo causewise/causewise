@@ -27,12 +27,16 @@ test markets, number of test locations, and test duration."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -219,6 +223,107 @@ If the effect being applied is positive, then defaults to sum(x). H0: ES &lt;= 0
 average power.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">geo_pre</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_PreTest</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">GeoLiftPowerFinder</span><span class="op">(</span><span class="va">geo_pre</span>, treatment_periods <span class="op">=</span> <span class="fl">10</span>, N <span class="op">=</span> <span class="fl">2</span>,</span></span>
+<span class="r-in"><span>  effect_size <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0.1</span>, <span class="fl">0.2</span><span class="op">)</span>, top_results <span class="op">=</span> <span class="fl">3</span>, parallel <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Finding the best markets for your experiment.</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Deterministic setup with 2 locations in treatment.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                     location pvalue duration MinDetectableEffect Investment</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1             miami, phoenix  0.000       10                 0.2          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2       nashville, san diego  0.002       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3          chicago, portland  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4  jacksonville, minneapolis  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5      las vegas, saint paul  0.003       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6              atlanta, reno  0.000       10                 0.2          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7      baton rouge, portland  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         dallas, washington  0.000       10                 0.2          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9          columbus, phoenix  0.032       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    honolulu, indianapolis  0.067       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11   jacksonville, milwaukee  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    kansas city, milwaukee  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           dallas, memphis  0.061       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14       orlando, saint paul  0.000       10                 0.2          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15          atlanta, chicago  0.090       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16            dallas, denver  0.008       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17   baltimore, philadelphia  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18       boston, new orleans  0.001       10                 0.2          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19     philadelphia, phoenix  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20       chicago, cincinnati  0.016       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21         cleveland, denver  0.069       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22        columbus, new york  0.061       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23           austin, oakland  0.001       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24    oakland, oklahoma city  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25  los angeles, san antonio  0.000       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26      detroit, new orleans  0.065       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27      indianapolis, tucson  0.058       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28        houston, nashville  0.028       10                 0.1          0</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    cpic ScaledL2Imbalance att_estimator detected_lift ProportionTotal_Y</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     0         0.6610263      935.6683    0.20241906        0.05337446</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     0         0.3306865      338.3711    0.09928544        0.03891756</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     0         0.1682310      300.9401    0.10378014        0.03306537</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     0         0.2278603      318.3261    0.11761982        0.03032910</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5     0         0.7340928      437.2304    0.10903612        0.04571975</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6     0         0.4880339      679.0686    0.18088472        0.04347870</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7     0         0.2187082      352.7346    0.12192775        0.03289916</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8     0         0.3522027      452.0367    0.17888111        0.02813718</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9     0         0.6494903      570.2113    0.10996416        0.05961587</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10    0         0.3697915      293.7699    0.09714981        0.03307948</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11    0         0.3336309      461.5374    0.13162573        0.03967988</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12    0         0.4134998      583.3746    0.13233504        0.05000573</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13    0         0.4881166      277.0495    0.08327882        0.03775518</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14    0         0.3667455      557.0408    0.16807299        0.03739235</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15    0         0.4547538      337.6209    0.09157597        0.04195217</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16    0         0.2585073      203.7206    0.06908279        0.03307564</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17    0         0.7043788     1085.9700    0.14477110        0.08680713</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18    0         0.4539107      726.9494    0.15567199        0.05194208</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19    0         0.5353126     1349.7379    0.16218032        0.09829630</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20    0         0.1806790      204.5031    0.06642229        0.03418832</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21    0         0.3811979      274.6940    0.07981066        0.03952262</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22    0         0.3597952      295.0700    0.07244385        0.04525993</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23    0         0.3144527     1400.7043    0.18149138        0.09130958</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24    0         0.3098909     2499.0234    0.25775466        0.12293073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25    0         0.7584850     1134.5526    0.32876937        0.03972353</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26    0         0.3420263      255.7407    0.06693856        0.04285185</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27    0         0.6775050      554.2208    0.13489388        0.04630831</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28    0         0.4839870      599.2169    0.16651374        0.04384393</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    abs_lift_in_zero rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1             0.002    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2             0.001    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3             0.004    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4             0.018    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5             0.009    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6             0.019    6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7             0.022    7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8             0.021    7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9             0.010    9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10            0.003    9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11            0.032   11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12            0.032   11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13            0.017   13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14            0.032   13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15            0.008   15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16            0.031   16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17            0.045   17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18            0.044   18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19            0.062   18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20            0.034   20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21            0.020   20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22            0.028   20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23            0.081   23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24            0.158   23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25            0.229   25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26            0.033   26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27            0.035   26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28            0.067   28</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

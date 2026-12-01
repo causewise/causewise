@@ -62,3 +62,17 @@ TrimControls(
 ## Value
 
 A data frame with reduced control locations.
+
+## Examples
+
+``` r
+geo_pre <- GeoDataRead(GeoLift_PreTest, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+set.seed(1)
+trimmed <- TrimControls(geo_pre, max_controls = 10,
+  test_locations = c("chicago", "portland"))
+unique(trimmed$location)
+#>  [1] "austin"       "boston"       "chicago"      "dallas"       "denver"      
+#>  [6] "indianapolis" "memphis"      "oakland"      "portland"     "reno"        
+#> [11] "san antonio"  "washington"  
+```

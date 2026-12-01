@@ -27,12 +27,16 @@ test markets, number of test locations, and test duration."></head><body>
     </button>
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
-      <ul class="navbar-nav me-auto"><li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
+      <ul class="navbar-nav me-auto"><li class="nav-item"><a class="nav-link" href="../articles/causewise.html">Get started</a></li>
+<li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/Confidence_Interval_Explanation.html">Confidence Interval Explanation</a></li>
+    <li><a class="dropdown-item" href="../articles/GeoLift_MultiCell_Walkthrough.html">Multi-cell walkthrough</a></li>
     <li><a class="dropdown-item" href="../articles/GeoLift_Walkthrough.html">GeoLift Walkthrough</a></li>
+    <li><a class="dropdown-item" href="../articles/Incorporating_CommutingZones.html">Incorporating Commuting Zones</a></li>
   </ul></li>
+<li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
       </ul><ul class="navbar-nav"><li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="../search.json"></form></li>
 <li class="nav-item"><a class="external-link nav-link" href="https://github.com/causewise/causewise/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
@@ -213,6 +217,88 @@ Set to "sequential" by default.</p></dd>
 average power.</p>
     </div>
 
+    <div class="section level2">
+    <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># \donttest{</span></span></span>
+<span class="r-in"><span><span class="va">geo_pre</span> <span class="op">&lt;-</span> <span class="fu"><a href="GeoDataRead.html">GeoDataRead</a></span><span class="op">(</span><span class="va">GeoLift_PreTest</span>, date_id <span class="op">=</span> <span class="st">"date"</span>, location_id <span class="op">=</span> <span class="st">"location"</span>,</span></span>
+<span class="r-in"><span>  Y_id <span class="op">=</span> <span class="st">"Y"</span>, format <span class="op">=</span> <span class="st">"yyyy-mm-dd"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">GeoLiftPower.search</span><span class="op">(</span><span class="va">geo_pre</span>, treatment_periods <span class="op">=</span> <span class="fl">10</span>, N <span class="op">=</span> <span class="fl">2</span>, top_results <span class="op">=</span> <span class="fl">3</span>,</span></span>
+<span class="r-in"><span>  parallel <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> </span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Deterministic setup with 2 locations in treatment.</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> [1] "Best 3 test markets:"</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #949494;"># A tibble: 3 × 1</span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   location             </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">1</span> chicago, portland    </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">2</span> chicago, cincinnati  </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> <span style="color: #BCBCBC;">3</span> baton rouge, portland</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>                       location mean_pow mean_scaled_l2_imbalance</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1            chicago, portland        1                0.1682310</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2          chicago, cincinnati        1                0.1806790</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3        baton rouge, portland        1                0.2187082</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4    jacksonville, minneapolis        1                0.2278603</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5               dallas, denver        1                0.2585073</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         nashville, san diego        1                0.3306865</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7      jacksonville, milwaukee        1                0.3336309</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         detroit, new orleans        1                0.3420263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9           dallas, washington        1                0.3522027</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10          columbus, new york        1                0.3597952</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11         orlando, saint paul        1                0.3667455</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12      honolulu, indianapolis        1                0.3697915</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13           cleveland, denver        1                0.3811979</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14      kansas city, milwaukee        1                0.4134998</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15         boston, new orleans        1                0.4539107</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16            atlanta, chicago        1                0.4547538</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17          houston, nashville        1                0.4839870</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18               atlanta, reno        1                0.4880339</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19             dallas, memphis        1                0.4881166</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20       philadelphia, phoenix        1                0.5353126</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21 new orleans, salt lake city        1                0.5821554</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22           columbus, phoenix        1                0.6494903</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23              miami, phoenix        1                0.6610263</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24        indianapolis, tucson        1                0.6775050</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25     baltimore, philadelphia        1                0.7043788</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26      oakland, oklahoma city        0                0.3098909</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27    cleveland, san francisco        0                0.3134414</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28             austin, oakland        0                0.3144527</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29       las vegas, saint paul        0                0.7340928</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30    los angeles, san antonio        0                0.7584850</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>    ProportionTotal_Y rank</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1         0.03306537    1</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2         0.03418832    2</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3         0.03289916    3</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4         0.03032910    4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 5         0.03307564    5</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 6         0.03891756    6</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 7         0.03967988    7</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 8         0.04285185    8</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 9         0.02813718    9</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 10        0.04525993   10</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 11        0.03739235   11</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 12        0.03307948   12</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 13        0.03952262   13</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 14        0.05000573   14</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 15        0.05194208   15</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 16        0.04195217   16</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 17        0.04384393   17</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 18        0.04347870   18</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 19        0.03775518   19</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 20        0.09829630   20</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 21        0.06650088   21</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 22        0.05961587   22</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 23        0.05337446   23</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 24        0.04630831   24</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 25        0.08680713   25</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 26        0.12293073   26</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 27        0.07954921   27</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 28        0.09130958   28</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 29        0.04571975   29</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 30        0.03972353   30</span>
+<span class="r-in"><span><span class="co"># }</span></span></span>
+</code></pre></div>
+    </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside></div>
 

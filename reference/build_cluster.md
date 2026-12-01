@@ -21,3 +21,13 @@ build_cluster(parallel_setup)
 ## Value
 
 Cluster object that will parallelize operations.
+
+## Examples
+
+``` r
+if (FALSE) { # \dontrun{
+# Uses all but one of the machine's cores.
+cl <- build_cluster("sequential")
+parallel::stopCluster(cl)
+} # }
+```

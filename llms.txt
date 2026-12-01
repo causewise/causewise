@@ -67,9 +67,9 @@ Full documentation, including a reference for every function, is at
 
 - [Walkthrough](https://causewise.dev/articles/GeoLift_Walkthrough.html)
 - [Multi-cell
-  walkthrough](https://github.com/causewise/causewise/blob/main/vignettes/GeoLift_MultiCell_Walkthrough.md)
+  walkthrough](https://causewise.dev/articles/GeoLift_MultiCell_Walkthrough.html)
 - [Incorporating Commuting
-  Zones](https://github.com/causewise/causewise/blob/main/vignettes/Incorporating_CommutingZones.md)
+  Zones](https://causewise.dev/articles/Incorporating_CommutingZones.html)
 
 ## Contact
 
@@ -223,7 +223,13 @@ only to describe the project’s origin and compatibility.
 
 ### All vignettes
 
+- [Get started with
+  causewise](https://causewise.dev/articles/causewise.md):
 - [Confidence Interval
   Explanation](https://causewise.dev/articles/Confidence_Interval_Explanation.md):
+- [Multi-cell
+  walkthrough](https://causewise.dev/articles/GeoLift_MultiCell_Walkthrough.md):
 - [GeoLift
   Walkthrough](https://causewise.dev/articles/GeoLift_Walkthrough.md):
+- [Incorporating Commuting
+  Zones](https://causewise.dev/articles/Incorporating_CommutingZones.md):

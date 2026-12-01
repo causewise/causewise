@@ -188,3 +188,18 @@ cumulative_value.plot(
 ## Value
 
 A ggplot object that shows the accumulated lift per time period.
+
+## Examples
+
+``` r
+# \donttest{
+geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
+  Y_id = "Y", format = "yyyy-mm-dd")
+cumulative_value.plot(geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 95, grid_size = 20, ns = 100)
+#> Starting to run iterations of GeoLift to capture cumulative effect.
+#> Currently missing 0 iterations.
+#> You can include dates in your chart if you supply the end date of the treatment. Just specify the treatment_end_date parameter.
+
+# }
+```
