@@ -13,6 +13,7 @@ copyright holder, and the full copyright notice is in inst/COPYRIGHTS.
 ## Test environments
 
 * local macOS (aarch64), R 4.6.1
+* win-builder (R-devel)
 * GitHub Actions: macOS-latest (release), windows-latest (release),
   ubuntu-latest (devel, release, oldrel-1)
 
@@ -21,6 +22,9 @@ copyright holder, and the full copyright notice is in inst/COPYRIGHTS.
 0 errors | 0 warnings | 1 note
 
 * New submission.
+* Possibly misspelled words in DESCRIPTION: Chernozhukov, Wuthrich, Zhu and
+  Rothstein are author surnames in the cited references; "geo",
+  "Incrementality" and "counterfactuals" are standard terms in the field.
 
 ## Notes for reviewers
 

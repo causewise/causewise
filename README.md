@@ -62,7 +62,7 @@ Full documentation, including a reference for every function, is at
 
 ## License and attribution
 
-causewise is MIT licensed, as found in the [LICENSE.md](LICENSE.md) file.
+causewise is MIT licensed; see the [license](https://causewise.dev/LICENSE.html).
 
 causewise is based on GeoLift, © Meta Platforms, Inc. and its affiliates,
 released under the MIT license. The original copyright notice is retained in
