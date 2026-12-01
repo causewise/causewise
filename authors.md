@@ -4,13 +4,17 @@
 
 - **Arturo Esquerra**. Author, maintainer.
 
-- **Nicolas Cruces**. Author.
+- **Nicolas Cruces**. Author.  
+  Co-author of the original GeoLift package
 
-- **Kanishka Panchal**. Contributor.
+- **Kanishka Panchal**. Contributor.  
+  GeoLift contributor
 
-- **Michael Khalil**. Contributor.
+- **Michael Khalil**. Contributor.  
+  GeoLift contributor
 
-- **Jussan Nascimento**. Contributor.
+- **Jussan Nascimento**. Contributor.  
+  GeoLift contributor
 
 - **Elijahu Ben-Michael**. Contributor, copyright holder.  
   Author of augsynth, whose code is adapted in R/augsynth-\*.R
