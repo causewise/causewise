@@ -1,4 +1,17 @@
-## Submission
+## Resubmission
+
+This is a resubmission of a new package. Changes since 3.0.0, which did not pass
+the automatic pre-tests:
+
+* The GeoLift() example took 7s on r-devel-linux-x86_64-debian-gcc. It now
+  analyzes a shorter period; the full analysis is in \donttest{}.
+
+The Windows pre-test also reported "SSL connect error ... Connection was reset"
+for the https://causewise.dev URLs. The Debian pre-test reached the same URLs
+without problems and they work in a browser, so this looks like a temporary
+connection problem.
+
+## About the package
 
 This is a new submission. causewise continues the 'GeoLift' package, which was
 developed at Meta by the same author (the maintainer) and distributed on GitHub

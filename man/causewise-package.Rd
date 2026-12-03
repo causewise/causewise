@@ -28,14 +28,14 @@ Useful links:
 Authors:
 \itemize{
   \item Arturo Esquerra \email{aesquerrac@gmail.com}
-  \item Nicolas Cruces \email{nicolascruces1994@gmail.com}
+  \item Nicolas Cruces (Co-author of the original GeoLift package)
 }
 
 Other contributors:
 \itemize{
-  \item Kanishka Panchal \email{kpanchal@meta.com} [contributor]
-  \item Michael Khalil \email{michaelkhalil@meta.com} [contributor]
-  \item Jussan Nascimento \email{jussan@meta.com} [contributor]
+  \item Kanishka Panchal (GeoLift contributor) [contributor]
+  \item Michael Khalil (GeoLift contributor) [contributor]
+  \item Jussan Nascimento (GeoLift contributor) [contributor]
   \item Elijahu Ben-Michael (Author of augsynth, whose code is adapted in R/augsynth-*.R) [contributor, copyright holder]
   \item Meta Platforms, Inc. and its affiliates (Copyright holder of the original GeoLift code) [copyright holder]
 }

@@ -192,10 +192,19 @@ GeoLift summary object that contains:
 \examples{
 geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
   Y_id = "Y", format = "yyyy-mm-dd")
+
+# First week of the test, with few resamples to keep the example fast.
+first_week <- GeoLift(Y_id = "Y", data = geo_test,
+  locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 97, ns = 100)
+first_week
+
+\donttest{
+# Full test period with the default number of resamples.
 lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
-  treatment_start_time = 91, treatment_end_time = 105, ns = 100)
-lift
+  treatment_start_time = 91, treatment_end_time = 105)
 summary(lift)
+}
 \donttest{
 geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
   Y_id = "Y", format = "yyyy-mm-dd")
