@@ -1,4 +1,4 @@
-# causewise 3.0.0
+# causewise 3.0.1
 
 GeoLift is now causewise. This release continues GeoLift under a new name,
 maintained by its original author. Replace `library(GeoLift)` with
