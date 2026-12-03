@@ -386,28 +386,36 @@ GeoLift summary object that contains:
 ``` r
 geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
   Y_id = "Y", format = "yyyy-mm-dd")
-lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
-  treatment_start_time = 91, treatment_end_time = 105, ns = 100)
-lift
+
+# First week of the test, with few resamples to keep the example fast.
+first_week <- GeoLift(Y_id = "Y", data = geo_test,
+  locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 97, ns = 100)
+first_week
 #> 
 #> GeoLift Output
 #> 
-#> Test results for 15 treatment periods, from time-stamp 91 to 105 for test markets:
+#> Test results for 7 treatment periods, from time-stamp 91 to 97 for test markets:
 #> 1 CHICAGO
 #> 2 PORTLAND
 #> ##################################
 #> #####     Test Statistics    #####
 #> ##################################
 #> 
-#> Percent Lift: 5.4%
+#> Percent Lift: 0.6%
 #> 
-#> Incremental Y: 4667
+#> Incremental Y: 245
 #> 
-#> Average Estimated Treatment Effect (ATT): 155.556
+#> Average Estimated Treatment Effect (ATT): 17.486
 #> 
 #> The results are significant at a 95% level. (TWO-SIDED LIFT TEST)
 #> 
-#> There is a 1% chance of observing an effect this large or larger assuming treatment effect is zero.
+#> There is a 4% chance of observing an effect this large or larger assuming treatment effect is zero.
+
+# \donttest{
+# Full test period with the default number of resamples.
+lift <- GeoLift(Y_id = "Y", data = geo_test, locations = c("chicago", "portland"),
+  treatment_start_time = 91, treatment_end_time = 105)
 summary(lift)
 #> 
 #> GeoLift Results Summary
@@ -418,7 +426,7 @@ summary(lift)
 #> * Average ATT: 155.556
 #> * Percent Lift: 5.4%
 #> * Incremental Y: 4667
-#> * P-value: 0.01
+#> * P-value: 0.02
 #> 
 #> ##################################
 #> #####   Balance Statistics   #####
@@ -449,6 +457,7 @@ summary(lift)
 #>  * san antonio: 0.0054
 #>  * new york: 0.0046
 #>  * houston: 0.0046
+# }
 # \donttest{
 geo_test <- GeoDataRead(GeoLift_Test, date_id = "date", location_id = "location",
   Y_id = "Y", format = "yyyy-mm-dd")

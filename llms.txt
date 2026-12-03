@@ -45,9 +45,9 @@ and everything else in your script stays the same
 [`GeoLift()`](https://causewise.dev/reference/GeoLift.md),
 [`GeoPlot()`](https://causewise.dev/reference/GeoPlot.md), and so on).
 
-causewise 3.0.0 also fixes errors that GeoLift users hit with recent
-versions of R, dplyr, and tibble, including the “Tibble columns must
-have compatible sizes” error when analyzing tests with more than one
+causewise also fixes errors that GeoLift users hit with recent versions
+of R, dplyr, and tibble, including the “Tibble columns must have
+compatible sizes” error when analyzing tests with more than one
 treatment location.
 
 ## Installation

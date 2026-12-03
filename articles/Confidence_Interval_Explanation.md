@@ -18,7 +18,7 @@ marketing efforts on the two regions:
 ``` r
 
 library(causewise)
-#> causewise 3.0.0: the continuation of GeoLift by its original author. Not affiliated with or endorsed by Meta.
+#> causewise 3.0.1: the continuation of GeoLift by its original author. Not affiliated with or endorsed by Meta.
 library(ggplot2)
 data(GeoLift_Test)
 

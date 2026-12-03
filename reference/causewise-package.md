@@ -27,15 +27,15 @@ Authors:
 
 - Arturo Esquerra <aesquerrac@gmail.com>
 
-- Nicolas Cruces <nicolascruces1994@gmail.com>
+- Nicolas Cruces (Co-author of the original GeoLift package)
 
 Other contributors:
 
-- Kanishka Panchal <kpanchal@meta.com> \[contributor\]
+- Kanishka Panchal (GeoLift contributor) \[contributor\]
 
-- Michael Khalil <michaelkhalil@meta.com> \[contributor\]
+- Michael Khalil (GeoLift contributor) \[contributor\]
 
-- Jussan Nascimento <jussan@meta.com> \[contributor\]
+- Jussan Nascimento (GeoLift contributor) \[contributor\]
 
 - Elijahu Ben-Michael (Author of augsynth, whose code is adapted in
   R/augsynth-\*.R) \[contributor, copyright holder\]

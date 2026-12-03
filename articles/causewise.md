@@ -26,7 +26,7 @@ replace [`library(GeoLift)`](https://rdrr.io/r/base/library.html) with
 ``` r
 
 library(causewise)
-#> causewise 3.0.0: the continuation of GeoLift by its original author. Not affiliated with or endorsed by Meta.
+#> causewise 3.0.1: the continuation of GeoLift by its original author. Not affiliated with or endorsed by Meta.
 ```
 
 ## Read the data
